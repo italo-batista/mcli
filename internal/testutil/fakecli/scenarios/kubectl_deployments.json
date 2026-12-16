@@ -1,0 +1,4 @@
+{"apiVersion":"v1","kind":"List","items":[
+ {"metadata":{"name":"api","namespace":"shop"},"status":{"replicas":1,"unavailableReplicas":1}},
+ {"metadata":{"name":"web","namespace":"shop"},"status":{"replicas":1,"availableReplicas":1}}
+]}

@@ -183,7 +183,7 @@ func (a *App) printDoctor(r DoctorReport) {
 	if len(r.Metrics) > 0 {
 		fmt.Fprintln(a.Out, "\nlocal latency (all sessions):")
 		for _, m := range r.Metrics {
-			fmt.Fprintf(a.Out, "  %-12s %-10s %-24s %-14s n=%-6d p50=%.1fms p95=%.1fms\n", m.Component, m.Operation, m.Provider, m.Status, m.Count, m.P50MS, m.P95MS)
+			fmt.Fprintf(a.Out, "  %-12s %-14s %-22s %-12s n=%-6d p50=%.1fms p95=%.1fms\n", m.Component, m.Operation, m.Provider, m.Status, m.Count, m.P50MS, m.P95MS)
 		}
 	}
 }

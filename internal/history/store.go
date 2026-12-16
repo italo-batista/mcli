@@ -46,11 +46,13 @@ func NewStore(path string, capLines int) *Store {
 // concurrent sessions never interleave lines or lose records during compaction.
 func (s *Store) Append(rec Record) error {
 	rec.Line = Sanitize(rec.Line)
-	b, err := json.Marshal(rec)
-	if err != nil {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false) // keep "<redacted>" readable/greppable
+	if err := enc.Encode(rec); err != nil {
 		return err
 	}
-	b = append(b, '\n')
+	b := buf.Bytes()
 	dir := filepath.Dir(s.path)
 	l, err := paths.Lock(dir)
 	if err != nil {

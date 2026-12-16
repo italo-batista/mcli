@@ -102,7 +102,10 @@ func (c *PTYCommand) Run() error {
 		}
 		winch := make(chan os.Signal, 1)
 		signal.Notify(winch, syscall.SIGWINCH)
-		defer signal.Stop(winch)
+		defer func() {
+			signal.Stop(winch)
+			close(winch) // ends the forwarding goroutine (no sender after Stop)
+		}()
 		go func() {
 			for range winch {
 				_ = pty.InheritSize(inFile, ptmx)
@@ -111,9 +114,18 @@ func (c *PTYCommand) Run() error {
 	}
 
 	// Input: a cancelable reader so no goroutine keeps stealing keystrokes after the
-	// child exits.
+	// child exits. On macOS kqueue cannot wait on terminals, so cancelreader only works
+	// with the select-based reader it picks for "/dev/tty": read the terminal through
+	// /dev/tty (same device as stdin) whenever stdin is the controlling terminal.
+	input := c.stdin
+	if isTTY && inFile.Name() != "/dev/tty" {
+		if tty, err := os.Open("/dev/tty"); err == nil {
+			defer tty.Close()
+			input = tty
+		}
+	}
 	var inWG sync.WaitGroup
-	cr, crErr := cancelreader.NewReader(c.stdin)
+	cr, crErr := cancelreader.NewReader(input)
 	if crErr == nil {
 		inWG.Add(1)
 		go func() {

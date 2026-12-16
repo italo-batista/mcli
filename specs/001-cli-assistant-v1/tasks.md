@@ -238,8 +238,8 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [X] T084 [P] Write `README.md` (install via brew, build from source, quickstart, commands, key bindings, privacy statement, troubleshooting) and `docs/architecture/v0.1.0.md` (components, data flows, Mermaid diagrams, local observability)
 - [X] T085a [P] Document external release dependencies (create GitHub release `registry`, create `italo-batista/homebrew-tap`, set `HOMEBREW_TAP_GITHUB_TOKEN`) and the `file://` registry fallback in `docs/releasing.md`
 - [X] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`
-- [ ] T086 Run quickstart.md scenarios 1–9 manually/automatically with fakecli and fix discrepancies
-- [ ] T087 Bug-hunting pass (Constitution X): edge inputs (empty line, unicode, very long lines, unmatched quotes), `go test -race -count=3`, timeouts/cancellation, dependency failure modes, terminal restoration; record findings in `specs/001-cli-assistant-v1/bug-hunt.md` and add regression tests
+- [X] T086 Run quickstart.md scenarios 1–9 manually/automatically with fakecli and fix discrepancies
+- [X] T087 Bug-hunting pass (Constitution X): edge inputs (empty line, unicode, very long lines, unmatched quotes), `go test -race -count=3`, timeouts/cancellation, dependency failure modes, terminal restoration; record findings in `specs/001-cli-assistant-v1/bug-hunt.md` and add regression tests
 - [ ] T088 Run `gofmt -l`, `go vet`, `golangci-lint run` (if available), `go test -race -cover ./...`; ensure zero findings
 
 ---

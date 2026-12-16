@@ -120,8 +120,17 @@ func kubectl(scenario string, argv []string, args string) int {
 		pods = "kubectl_pods_crashloop.json"
 	}
 	switch {
-	case args == "config view --minify -o json":
+	case args == "config view --minify -o json" || args == "config view -o json":
 		fmt.Print(fixture("kubectl_config_view.json"))
+	case strings.HasPrefix(args, "get deployments -n ") && strings.HasSuffix(args, "-o json"):
+		switch {
+		case argv[3] != "shop":
+			fmt.Print(`{"apiVersion":"v1","kind":"List","items":[]}`)
+		case scenario == "crashloop":
+			fmt.Print(fixture("kubectl_deployments.json"))
+		default:
+			fmt.Print(`{"apiVersion":"v1","kind":"List","items":[{"metadata":{"name":"web","namespace":"shop"},"status":{"replicas":1,"availableReplicas":1}}]}`)
+		}
 	case args == "get namespaces -o json":
 		fmt.Print(fixture("kubectl_namespaces.json"))
 	case strings.HasPrefix(args, "get pods -n ") && strings.HasSuffix(args, "-o json"):

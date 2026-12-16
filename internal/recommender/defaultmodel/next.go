@@ -71,7 +71,11 @@ func (m *Model) next(ctx context.Context, s core.SessionView, limit int) []core.
 				}
 				if t.HasTag("diagnostic") {
 					if fill.failing != nil {
-						score += failingBoost
+						boost := failingBoost
+						if hasLast && last.Plugin != "" && last.Plugin != p.Name() {
+							boost *= otherPluginMult // keep the panel about the tool in use
+						}
+						score += boost
 						reason = failingReason(*fill.failing)
 					}
 					if hasLast && last.Plugin == p.Name() && last.ExitClass == core.ExitErr {

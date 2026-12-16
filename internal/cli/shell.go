@@ -109,7 +109,13 @@ func (a *App) runShell(ctx context.Context) error {
 	defer cancel()
 	go s.AutoFlush(ctx, shell.FlushInterval)
 	m := shell.NewModel(ctx, s, nil).WithReloader(&shell.Reloader{Path: a.Dirs.InstalledFile(), Load: func() []core.CLIPlugin { return a.loadPluginsTo(false) }})
-	p := tea.NewProgram(m, tea.WithInput(a.In), tea.WithOutput(a.Out), tea.WithContext(ctx))
+	input := tea.WithInput(a.In)
+	if a.In == os.Stdin {
+		// Read keys from /dev/tty: on macOS only that path gives bubbletea (and the PTY
+		// passthrough) an input reader that can really be cancelled while a command runs.
+		input = tea.WithInputTTY()
+	}
+	p := tea.NewProgram(m, input, tea.WithOutput(a.Out), tea.WithContext(ctx))
 	_, err = p.Run()
 	a.Logger.Info("session end", "session", s.ID(), "duration_ms", time.Since(start).Milliseconds())
 	if err != nil && ctx.Err() == nil {

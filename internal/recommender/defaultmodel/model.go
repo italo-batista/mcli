@@ -42,6 +42,7 @@ const (
 	errDiagBoost    = 0.2  // diagnostic template after a failed command
 	destructiveMult = 0.5  // destructive templates are never favoured
 	floorScore      = 0.01 // every template stays rankable
+	otherPluginMult = 0.25 // failing-entity boost for a plugin other than the last command's
 )
 
 // Model is the "default" strategy. It is safe for concurrent use.

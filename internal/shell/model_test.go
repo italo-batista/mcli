@@ -59,7 +59,7 @@ func drain(t *testing.T, m *Model, cmd tea.Cmd) []tea.Msg {
 	if cmd == nil {
 		return nil
 	}
-	msg := cmd()
+	msg := runBounded(cmd)
 	if msg == nil {
 		return nil
 	}
@@ -77,6 +77,19 @@ func drain(t *testing.T, m *Model, cmd tea.Cmd) []tea.Msg {
 		out = append(out, drain(t, m, next)...)
 	}
 	return out
+}
+
+// runBounded runs cmd but gives up on long-lived waiters (e.g. waitNotice when no
+// notice ever comes) so drain cannot block a test forever.
+func runBounded(cmd tea.Cmd) tea.Msg {
+	ch := make(chan tea.Msg, 1)
+	go func() { ch <- cmd() }()
+	select {
+	case msg := <-ch:
+		return msg
+	case <-time.After(3 * time.Second):
+		return nil
+	}
 }
 
 // asCmds unwraps tea.BatchMsg and bubbletea's internal sequence message.

@@ -239,3 +239,24 @@ func TestNextTelemetry(t *testing.T) {
 		t.Fatalf("no recommender/next counter in %v", snap.Counters)
 	}
 }
+
+func TestFailingEntitiesOfOtherPluginDoNotDominate(t *testing.T) {
+	k, d := load(t, "kubectl"), load(t, "docker")
+	s := &testutil.FakeSession{Plugins: []core.CLIPlugin{k, d}, Scopes: map[string]string{"kubectl": "shop"}}
+	s.AddEntities("kubectl", pod("web-2", "shop", "CrashLoopBackOff", true))
+	s.AddEntities("docker", core.Entity{Kind: "container", Name: "api", State: "Up 2 hours"})
+	s.LastCmd = executed(d, "docker ps", 0, "")
+	got := newModel(t).Next(context.Background(), s, 5)
+	if !strings.HasPrefix(got[0].Text, "docker ") {
+		t.Fatalf("after docker ps the top suggestion is %q (%v)", got[0].Text, texts(got))
+	}
+	found := false
+	for _, g := range got {
+		if strings.Contains(g.Text, "web-2") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("failing pod of the other plugin disappeared entirely: %v", texts(got))
+	}
+}
