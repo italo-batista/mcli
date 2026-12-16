@@ -226,7 +226,10 @@ func (c *Config) ProbeTimeout() time.Duration {
 func (c *Config) SuggestionsMax() int { n, _ := strconv.Atoi(c.value("suggestions.max")); return n }
 
 // HistoryEnabled returns history.enabled.
-func (c *Config) HistoryEnabled() bool { b, _ := strconv.ParseBool(c.value("history.enabled")); return b }
+func (c *Config) HistoryEnabled() bool {
+	b, _ := strconv.ParseBool(c.value("history.enabled"))
+	return b
+}
 
 func unknownKey(name string) error {
 	names := make([]string, 0, len(keys))

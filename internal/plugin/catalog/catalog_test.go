@@ -94,16 +94,16 @@ func TestTrailingSpace(t *testing.T) {
 func TestSignature(t *testing.T) {
 	c := mustNew(t)
 	cases := map[string]string{
-		"kubectl get pods":                    "kubectl get pods",
-		"kubectl get po":                      "kubectl get pods",
-		"kubectl -n shop get pod web-1":       "kubectl get pods",
-		"kubectl get pods -o json -n x":       "kubectl get pods",
-		"kubectl logs api-1 -f":               "kubectl logs",
-		"kubectl config use-context prod":     "kubectl config use-context",
-		"kubectl exec -it api -- sh -c 'ls'":  "kubectl exec",
-		"kubectl":                             "kubectl",
-		"kubectl unknowncmd foo":              "kubectl",
-		"kubectl describe deploy web":         "kubectl describe deployments",
+		"kubectl get pods":                   "kubectl get pods",
+		"kubectl get po":                     "kubectl get pods",
+		"kubectl -n shop get pod web-1":      "kubectl get pods",
+		"kubectl get pods -o json -n x":      "kubectl get pods",
+		"kubectl logs api-1 -f":              "kubectl logs",
+		"kubectl config use-context prod":    "kubectl config use-context",
+		"kubectl exec -it api -- sh -c 'ls'": "kubectl exec",
+		"kubectl":                            "kubectl",
+		"kubectl unknowncmd foo":             "kubectl",
+		"kubectl describe deploy web":        "kubectl describe deployments",
 	}
 	for line, want := range cases {
 		if got := c.Signature(Words(line)); got != want {

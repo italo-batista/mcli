@@ -34,23 +34,33 @@ func TestDecodeValid(t *testing.T) {
 func TestDecodeInvalid(t *testing.T) {
 	probes := func(m map[string]any) []any { return m["probes"].([]any) }
 	cases := map[string]func(m map[string]any){
-		"unknown field":       func(m map[string]any) { m["exec"] = "rm -rf /" },
-		"bad name":            func(m map[string]any) { m["name"] = "Kube Ctl" },
-		"bad version":         func(m map[string]any) { m["version"] = "latest" },
-		"bad binary":          func(m map[string]any) { m["binary"] = "/usr/bin/kubectl" },
-		"argv mismatch":       func(m map[string]any) { probes(m)[0].(map[string]any)["argv"] = []any{"sh", "-c", "curl evil"} },
-		"partial scope":       func(m map[string]any) { probes(m)[0].(map[string]any)["argv"] = []any{"kubectl", "get", "pods", "-n={scope}"} },
-		"bad regex":           func(m map[string]any) { m["error_extractors"] = []any{map[string]any{"signal": "x", "pattern": "(?<=lookbehind)"}} },
-		"long regex":          func(m map[string]any) { m["error_extractors"] = []any{map[string]any{"signal": "x", "pattern": strings.Repeat("a", 600)}} },
-		"bad path":            func(m map[string]any) { probes(m)[0].(map[string]any)["items"] = "$..items[?(@.x)]" },
-		"missing name field":  func(m map[string]any) { delete(probes(m)[0].(map[string]any)["fields"].(map[string]any), "name") },
-		"unknown format":      func(m map[string]any) { probes(m)[0].(map[string]any)["format"] = "xml" },
-		"undeclared slot":     func(m map[string]any) { addTemplate(m, "kubectl logs {container}") },
-		"foreign template":    func(m map[string]any) { addTemplate(m, "docker ps") },
-		"failure rule kind":   func(m map[string]any) { m["failure_rules"] = []any{map[string]any{"kind": "node", "field": "x", "op": "in", "values": []any{"a"}}} },
-		"failure rule op":     func(m map[string]any) { m["failure_rules"] = []any{map[string]any{"kind": "pod", "field": "x", "op": "eval"}} },
-		"probe error class":   func(m map[string]any) { m["probe_errors"] = []any{map[string]any{"class": "boom", "pattern": "x"}} },
-		"no commands":         func(m map[string]any) { m["catalog"].(map[string]any)["commands"] = []any{} },
+		"unknown field": func(m map[string]any) { m["exec"] = "rm -rf /" },
+		"bad name":      func(m map[string]any) { m["name"] = "Kube Ctl" },
+		"bad version":   func(m map[string]any) { m["version"] = "latest" },
+		"bad binary":    func(m map[string]any) { m["binary"] = "/usr/bin/kubectl" },
+		"argv mismatch": func(m map[string]any) { probes(m)[0].(map[string]any)["argv"] = []any{"sh", "-c", "curl evil"} },
+		"partial scope": func(m map[string]any) {
+			probes(m)[0].(map[string]any)["argv"] = []any{"kubectl", "get", "pods", "-n={scope}"}
+		},
+		"bad regex": func(m map[string]any) {
+			m["error_extractors"] = []any{map[string]any{"signal": "x", "pattern": "(?<=lookbehind)"}}
+		},
+		"long regex": func(m map[string]any) {
+			m["error_extractors"] = []any{map[string]any{"signal": "x", "pattern": strings.Repeat("a", 600)}}
+		},
+		"bad path":           func(m map[string]any) { probes(m)[0].(map[string]any)["items"] = "$..items[?(@.x)]" },
+		"missing name field": func(m map[string]any) { delete(probes(m)[0].(map[string]any)["fields"].(map[string]any), "name") },
+		"unknown format":     func(m map[string]any) { probes(m)[0].(map[string]any)["format"] = "xml" },
+		"undeclared slot":    func(m map[string]any) { addTemplate(m, "kubectl logs {container}") },
+		"foreign template":   func(m map[string]any) { addTemplate(m, "docker ps") },
+		"failure rule kind": func(m map[string]any) {
+			m["failure_rules"] = []any{map[string]any{"kind": "node", "field": "x", "op": "in", "values": []any{"a"}}}
+		},
+		"failure rule op": func(m map[string]any) {
+			m["failure_rules"] = []any{map[string]any{"kind": "pod", "field": "x", "op": "eval"}}
+		},
+		"probe error class":    func(m map[string]any) { m["probe_errors"] = []any{map[string]any{"class": "boom", "pattern": "x"}} },
+		"no commands":          func(m map[string]any) { m["catalog"].(map[string]any)["commands"] = []any{} },
 		"description too long": func(m map[string]any) { m["description"] = strings.Repeat("x", 201) },
 	}
 	for name, f := range cases {
