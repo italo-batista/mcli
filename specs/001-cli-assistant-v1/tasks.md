@@ -289,3 +289,35 @@ Task: "T037 training project + corpora in training/"
 US3 (autocomplete) → US4 (personalization) → US5 (plugin lifecycle) → US6 (config UX) → Polish
 (release pipeline, docs, bug hunt). Each increment keeps `go test -race ./...` green and is
 committed separately.
+
+---
+
+## Backlog (post-v0.1.0, tracked in GitHub issues)
+
+Not part of the v1 scope. Each task links its issue. Larger items (v2/v3, aliases, new plugins) get
+their own SDD cycle (`/speckit.specify` → … → `/speckit.implement`) in a new `specs/NNN-*/`
+directory. When a cycle starts, it replaces the task here with a link to its spec.
+
+### v1 follow-ups
+
+- [ ] T089 Review the 54 pending requirement-quality checklist items in `specs/001-cli-assistant-v1/checklists/` (#6)
+- [ ] T090 Make the Homebrew cask install on Linux (macOS-only `xattr` step, formula, or notarization) in `.goreleaser.yaml` (#7)
+- [ ] T091 Do not lose Ctrl-C or keystrokes between Enter and child start in `internal/exec/pty.go` + e2e regression in `cmd/mcli/session_e2e_test.go` (#8)
+- [ ] T092 Accept `config set` values that start with `-` without `--` in `internal/cli/config.go` (#9)
+
+### New features
+
+- [ ] T093 User-defined command aliases/abbreviations (`mcli alias set|list|remove`, e.g. `k`/`kube` → `kubectl`): config in `internal/config/`, expansion before routing in `internal/shell/route.go`, alias-aware completion/suggestions, canonical learning (#14)
+- [ ] T094 [P] Plugin `git` in `registry-seed/plugins/git/` (catalog, branch/tag/remote/file probes, conflict signals, priors) (#10)
+- [ ] T095 [P] Plugin `gh` (GitHub CLI) in `registry-seed/plugins/gh/` (PR/issue/run probes, failing-check signals, priors) (#11)
+- [ ] T096 [P] Plugin `kind` in `registry-seed/plugins/kind/` (cluster/node probes, cross-plugin priors with docker/kubectl) (#12)
+- [ ] T097 Plugin `kafka` in `registry-seed/plugins/kafka*/`: decide the target CLI(s) first (Apache scripts / kcat / kafkactl), then the catalog, probes and priors (#13)
+
+### v2 — `002-multi-model-benchmark`
+
+- [ ] T098 Reproducible benchmark suite (Hit@1/3/5, MRR, p95 latency, memory) extending `internal/recommender/defaultmodel/eval_test.go` (#4)
+- [ ] T099 Additional local models behind `RecommenderStrategy` (bm25, gbdt from `training/`, ngram), selectable via `config set recommender.model` (#3)
+
+### v3 — `003-shell-resource-charts`
+
+- [ ] T100 Resource charts in the session through `MetricsProvider` (pod counts by status/namespace, CPU/memory) (#5)
