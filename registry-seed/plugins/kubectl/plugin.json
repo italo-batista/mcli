@@ -1,0 +1,139 @@
+{
+  "plugin_api_version": 1,
+  "name": "kubectl",
+  "version": "1.0.0",
+  "description": "Kubernetes CLI assistance: pods, deployments, logs, describe, events, contexts",
+  "binary": "kubectl",
+  "catalog": {
+    "global_flags": [
+      {"name": "--namespace", "short": "-n", "takes_value": true, "value_kind": "namespace", "description": "Namespace scope for this request"},
+      {"name": "--context", "takes_value": true, "value_kind": "context", "description": "Kubeconfig context to use"},
+      {"name": "--kubeconfig", "takes_value": true, "description": "Path to the kubeconfig file"}
+    ],
+    "commands": [
+      {"name": "get", "description": "Display one or many resources", "signature_arg": 0,
+       "args": [
+         {"name": "resource", "kind": "enum", "enum": ["pods", "deployments", "services", "namespaces", "nodes", "events", "configmaps", "secrets", "ingresses", "jobs", "cronjobs", "statefulsets", "daemonsets", "replicasets", "pvc", "all"],
+          "canonical": {"po": "pods", "pod": "pods", "deploy": "deployments", "deployment": "deployments", "svc": "services", "service": "services", "ns": "namespaces", "namespace": "namespaces", "no": "nodes", "node": "nodes", "ev": "events", "event": "events", "cm": "configmaps", "configmap": "configmaps", "secret": "secrets", "ing": "ingresses", "ingress": "ingresses", "job": "jobs", "cj": "cronjobs", "cronjob": "cronjobs", "sts": "statefulsets", "statefulset": "statefulsets", "ds": "daemonsets", "daemonset": "daemonsets", "rs": "replicasets", "replicaset": "replicasets", "persistentvolumeclaims": "pvc"}},
+         {"name": "name", "kind_from": {"pods": "pod", "deployments": "deployment", "namespaces": "namespace"}, "repeatable": true}],
+       "flags": [
+         {"name": "--output", "short": "-o", "takes_value": true, "enum": ["json", "yaml", "wide", "name", "jsonpath="], "description": "Output format"},
+         {"name": "--all-namespaces", "short": "-A", "description": "List across all namespaces"},
+         {"name": "--selector", "short": "-l", "takes_value": true, "description": "Label selector"},
+         {"name": "--watch", "short": "-w", "description": "Watch for changes"},
+         {"name": "--show-labels", "description": "Show labels"}]},
+      {"name": "describe", "description": "Show details of a specific resource", "signature_arg": 0,
+       "args": [
+         {"name": "resource", "kind": "enum", "enum": ["pods", "deployments", "services", "nodes", "namespaces", "ingresses", "jobs", "statefulsets"],
+          "canonical": {"po": "pods", "pod": "pods", "deploy": "deployments", "deployment": "deployments", "svc": "services", "service": "services", "no": "nodes", "node": "nodes", "ns": "namespaces", "namespace": "namespaces", "ing": "ingresses", "ingress": "ingresses", "job": "jobs", "sts": "statefulsets", "statefulset": "statefulsets"}},
+         {"name": "name", "kind_from": {"pods": "pod", "deployments": "deployment", "namespaces": "namespace"}}]},
+      {"name": "logs", "description": "Print the logs for a container in a pod", "args": [{"name": "pod", "kind": "pod"}], "flags": [
+        {"name": "--follow", "short": "-f", "description": "Stream the logs"},
+        {"name": "--previous", "short": "-p", "description": "Logs of the previous terminated container"},
+        {"name": "--container", "short": "-c", "takes_value": true, "description": "Container name"},
+        {"name": "--tail", "takes_value": true, "description": "Lines of recent log to display"},
+        {"name": "--since", "takes_value": true, "description": "Only logs newer than a relative duration like 5m"},
+        {"name": "--all-containers", "description": "All containers in the pod"}]},
+      {"name": "exec", "description": "Execute a command in a container", "args": [{"name": "pod", "kind": "pod"}], "flags": [
+        {"name": "--stdin", "short": "-i", "description": "Pass stdin to the container"},
+        {"name": "--tty", "short": "-t", "description": "Stdin is a TTY"},
+        {"name": "--container", "short": "-c", "takes_value": true, "description": "Container name"}]},
+      {"name": "apply", "description": "Apply a configuration to a resource by file name or stdin", "flags": [
+        {"name": "--filename", "short": "-f", "takes_value": true, "description": "Files that contain the configuration"},
+        {"name": "--kustomize", "short": "-k", "takes_value": true, "description": "Kustomization directory"},
+        {"name": "--dry-run", "takes_value": true, "enum": ["none", "client", "server"], "description": "Dry run strategy"}]},
+      {"name": "delete", "description": "Delete resources", "signature_arg": 0,
+       "args": [
+         {"name": "resource", "kind": "enum", "enum": ["pods", "deployments", "services", "jobs", "namespaces"],
+          "canonical": {"po": "pods", "pod": "pods", "deploy": "deployments", "deployment": "deployments", "svc": "services", "service": "services", "job": "jobs", "ns": "namespaces", "namespace": "namespaces"}},
+         {"name": "name", "kind_from": {"pods": "pod", "deployments": "deployment", "namespaces": "namespace"}, "repeatable": true}],
+       "flags": [{"name": "--filename", "short": "-f", "takes_value": true, "description": "File that contains the resources"}, {"name": "--force", "description": "Immediately remove resources"}]},
+      {"name": "rollout", "description": "Manage the rollout of a resource", "subcommands": [
+        {"name": "status", "description": "Show the status of the rollout", "args": [{"name": "resource", "kind": "any"}]},
+        {"name": "restart", "description": "Restart a resource", "args": [{"name": "resource", "kind": "any"}]},
+        {"name": "undo", "description": "Undo a previous rollout", "args": [{"name": "resource", "kind": "any"}]},
+        {"name": "history", "description": "View rollout history", "args": [{"name": "resource", "kind": "any"}]}]},
+      {"name": "scale", "description": "Set a new size for a deployment", "args": [{"name": "resource", "kind": "any"}], "flags": [
+        {"name": "--replicas", "takes_value": true, "description": "The new desired number of replicas"}]},
+      {"name": "port-forward", "description": "Forward one or more local ports to a pod", "args": [{"name": "pod", "kind": "pod"}, {"name": "ports", "kind": "any", "repeatable": true}]},
+      {"name": "top", "description": "Display resource (CPU/memory) usage", "subcommands": [
+        {"name": "pods", "description": "Resource usage of pods"},
+        {"name": "nodes", "description": "Resource usage of nodes"}]},
+      {"name": "config", "description": "Modify kubeconfig files", "subcommands": [
+        {"name": "get-contexts", "description": "Describe one or many contexts"},
+        {"name": "current-context", "description": "Display the current-context"},
+        {"name": "use-context", "description": "Set the current-context", "args": [{"name": "context", "kind": "context"}]},
+        {"name": "set-context", "description": "Set a context entry", "args": [{"name": "context", "kind": "context"}], "flags": [{"name": "--current", "description": "Modify the current context"}]},
+        {"name": "view", "description": "Display merged kubeconfig settings", "flags": [{"name": "--minify", "description": "Only the current context"}]}]},
+      {"name": "create", "description": "Create a resource from a file or from stdin", "flags": [{"name": "--filename", "short": "-f", "takes_value": true, "description": "File to create the resource from"}],
+       "subcommands": [
+        {"name": "namespace", "description": "Create a namespace", "args": [{"name": "name", "kind": "any"}]},
+        {"name": "deployment", "description": "Create a deployment", "args": [{"name": "name", "kind": "any"}], "flags": [{"name": "--image", "takes_value": true, "description": "Image name"}]},
+        {"name": "secret", "description": "Create a secret"},
+        {"name": "configmap", "description": "Create a configmap"}]},
+      {"name": "edit", "description": "Edit a resource on the server", "args": [{"name": "resource", "kind": "any"}, {"name": "name", "kind": "any"}]},
+      {"name": "cluster-info", "description": "Display cluster information"},
+      {"name": "version", "description": "Print the client and server version information"},
+      {"name": "explain", "description": "Get documentation for a resource", "args": [{"name": "resource", "kind": "any"}]}
+    ],
+    "templates": [
+      {"text": "kubectl get pods -n {namespace}", "description": "List pods in the namespace"},
+      {"text": "kubectl get pods -A", "description": "List pods in all namespaces"},
+      {"text": "kubectl get deployments -n {namespace}", "description": "List deployments"},
+      {"text": "kubectl get services -n {namespace}", "description": "List services"},
+      {"text": "kubectl get events -n {namespace} --sort-by=.lastTimestamp", "tags": ["diagnostic"], "description": "Recent events in the namespace"},
+      {"text": "kubectl get namespaces", "description": "List namespaces"},
+      {"text": "kubectl get nodes", "description": "List nodes"},
+      {"text": "kubectl logs {pod} -n {namespace}", "tags": ["diagnostic"], "description": "Show the logs of a pod"},
+      {"text": "kubectl logs --previous {pod} -n {namespace}", "tags": ["diagnostic"], "description": "Logs of the previous (crashed) container"},
+      {"text": "kubectl logs -f {pod} -n {namespace}", "tags": ["interactive"], "description": "Follow the logs of a pod"},
+      {"text": "kubectl describe pod {pod} -n {namespace}", "tags": ["diagnostic"], "description": "Describe a pod (events, state, reasons)"},
+      {"text": "kubectl describe deployment {deployment} -n {namespace}", "tags": ["diagnostic"], "description": "Describe a deployment"},
+      {"text": "kubectl exec -it {pod} -n {namespace} -- sh", "tags": ["interactive"], "description": "Open a shell in a pod"},
+      {"text": "kubectl delete pod {pod} -n {namespace}", "tags": ["destructive"], "description": "Delete a pod (it will be recreated by its controller)"},
+      {"text": "kubectl rollout status deployment/{deployment} -n {namespace}", "description": "Watch a deployment rollout"},
+      {"text": "kubectl rollout restart deployment/{deployment} -n {namespace}", "description": "Restart a deployment"},
+      {"text": "kubectl rollout undo deployment/{deployment} -n {namespace}", "tags": ["destructive"], "description": "Roll back a deployment"},
+      {"text": "kubectl top pods -n {namespace}", "description": "Pod CPU/memory usage"},
+      {"text": "kubectl config get-contexts", "description": "List contexts"},
+      {"text": "kubectl config use-context {context}", "description": "Switch context"},
+      {"text": "kubectl config set-context --current --namespace={namespace}", "description": "Change the default namespace"},
+      {"text": "kubectl apply -f", "description": "Apply manifests"},
+      {"text": "kubectl port-forward {pod} -n {namespace}", "tags": ["interactive"], "description": "Forward a local port to a pod"}
+    ]
+  },
+  "context_probes": [
+    {"kind": "context", "argv": ["kubectl", "config", "view", "--minify", "-o", "json"], "format": "json", "items": "contexts[]",
+     "fields": {"name": "name", "namespace": "context.namespace", "cluster": "context.cluster"}}
+  ],
+  "probes": [
+    {"kind": "pod", "scoped": true, "default_scope": "default", "argv": ["kubectl", "get", "pods", "-n", "{scope}", "-o", "json"], "format": "json", "items": "items[]",
+     "fields": {"name": "metadata.name", "scope": "metadata.namespace",
+                "state": "status.containerStatuses[].state.waiting.reason",
+                "terminated": "status.containerStatuses[].state.terminated.reason",
+                "last": "status.containerStatuses[].lastState.terminated.reason",
+                "phase": "status.phase"}},
+    {"kind": "deployment", "scoped": true, "default_scope": "default", "argv": ["kubectl", "get", "deployments", "-n", "{scope}", "-o", "json"], "format": "json", "items": "items[]",
+     "fields": {"name": "metadata.name", "scope": "metadata.namespace", "unavailable": "status.unavailableReplicas"}},
+    {"kind": "namespace", "argv": ["kubectl", "get", "namespaces", "-o", "json"], "format": "json", "items": "items[]", "fields": {"name": "metadata.name", "state": "status.phase"}},
+    {"kind": "context", "argv": ["kubectl", "config", "view", "-o", "json"], "format": "json", "items": "contexts[]", "fields": {"name": "name"}}
+  ],
+  "probe_errors": [
+    {"class": "unreachable", "pattern": "(?i)unable to connect to the server|the connection to the server .* was refused|dial tcp|no such host|context deadline exceeded"},
+    {"class": "permission", "pattern": "(?i)\\(Forbidden\\)|\\(Unauthorized\\)|You must be logged in|token has expired|exec plugin"},
+    {"class": "failed", "pattern": "(?i)current-context is not set|context .* does not exist"}
+  ],
+  "failure_rules": [
+    {"kind": "pod", "field": "state", "op": "in", "values": ["CrashLoopBackOff", "Error", "ImagePullBackOff", "ErrImagePull", "CreateContainerConfigError", "CreateContainerError", "InvalidImageName", "OOMKilled", "RunContainerError"]},
+    {"kind": "pod", "field": "terminated", "op": "in", "values": ["Error", "OOMKilled", "ContainerCannotRun", "DeadlineExceeded"]},
+    {"kind": "pod", "field": "phase", "op": "in", "values": ["Failed", "Unknown"]},
+    {"kind": "deployment", "field": "unavailable", "op": "matches", "pattern": "^[1-9][0-9]*$"}
+  ],
+  "error_extractors": [
+    {"signal": "not_found", "pattern": "(?i)Error from server \\(NotFound\\)", "boost": ["kubectl get pods -n {namespace}", "kubectl get namespaces"]},
+    {"signal": "forbidden", "pattern": "(?i)Error from server \\(Forbidden\\)", "boost": ["kubectl config get-contexts"]},
+    {"signal": "unreachable", "pattern": "(?i)unable to connect to the server|connection to the server .* was refused", "boost": ["kubectl config get-contexts"]},
+    {"signal": "crashloop", "pattern": "CrashLoopBackOff|Error|ImagePullBackOff|ErrImagePull|OOMKilled", "boost": ["kubectl describe pod {pod} -n {namespace}", "kubectl logs --previous {pod} -n {namespace}"]},
+    {"signal": "pending", "pattern": "\\bPending\\b", "boost": ["kubectl describe pod {pod} -n {namespace}", "kubectl get events -n {namespace} --sort-by=.lastTimestamp"]}
+  ]
+}

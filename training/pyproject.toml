@@ -1,0 +1,19 @@
+[project]
+name = "mcli-training"
+version = "0.1.0"
+description = "Offline pipeline producing cold-start priors for mcli plugins (no runtime dependency)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

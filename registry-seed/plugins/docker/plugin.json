@@ -1,0 +1,149 @@
+{
+  "plugin_api_version": 1,
+  "name": "docker",
+  "version": "1.0.0",
+  "description": "Docker CLI assistance: containers, images, logs, exec, compose basics",
+  "binary": "docker",
+  "catalog": {
+    "global_flags": [
+      {"name": "--context", "short": "-c", "takes_value": true, "description": "Docker context to use"},
+      {"name": "--host", "short": "-H", "takes_value": true, "description": "Daemon socket to connect to"}
+    ],
+    "commands": [
+      {"name": "ps", "description": "List containers", "flags": [
+        {"name": "--all", "short": "-a", "description": "Show all containers (default shows just running)"},
+        {"name": "--quiet", "short": "-q", "description": "Only display container IDs"},
+        {"name": "--filter", "short": "-f", "takes_value": true, "description": "Filter output based on conditions"},
+        {"name": "--format", "takes_value": true, "description": "Format output using a template"},
+        {"name": "--latest", "short": "-l", "description": "Show the latest created container"},
+        {"name": "--size", "short": "-s", "description": "Display total file sizes"}]},
+      {"name": "images", "description": "List images", "flags": [
+        {"name": "--all", "short": "-a", "description": "Show all images"},
+        {"name": "--quiet", "short": "-q", "description": "Only show image IDs"},
+        {"name": "--filter", "short": "-f", "takes_value": true, "description": "Filter output"},
+        {"name": "--format", "takes_value": true, "description": "Format output using a template"}]},
+      {"name": "logs", "description": "Fetch the logs of a container", "args": [{"name": "container", "kind": "container"}], "flags": [
+        {"name": "--follow", "short": "-f", "description": "Follow log output"},
+        {"name": "--tail", "short": "-n", "takes_value": true, "description": "Number of lines to show from the end"},
+        {"name": "--since", "takes_value": true, "description": "Show logs since timestamp or relative (e.g. 10m)"},
+        {"name": "--timestamps", "short": "-t", "description": "Show timestamps"}]},
+      {"name": "exec", "description": "Execute a command in a running container", "args": [{"name": "container", "kind": "container"}, {"name": "command", "kind": "any", "repeatable": true}], "flags": [
+        {"name": "--interactive", "short": "-i", "description": "Keep STDIN open"},
+        {"name": "--tty", "short": "-t", "description": "Allocate a pseudo-TTY"},
+        {"name": "--user", "short": "-u", "takes_value": true, "description": "Username or UID"},
+        {"name": "--workdir", "short": "-w", "takes_value": true, "description": "Working directory inside the container"},
+        {"name": "--env", "short": "-e", "takes_value": true, "description": "Set environment variables"}]},
+      {"name": "run", "description": "Create and run a new container from an image", "args": [{"name": "image", "kind": "image"}, {"name": "command", "kind": "any", "repeatable": true}], "flags": [
+        {"name": "--detach", "short": "-d", "description": "Run container in background"},
+        {"name": "--interactive", "short": "-i", "description": "Keep STDIN open"},
+        {"name": "--tty", "short": "-t", "description": "Allocate a pseudo-TTY"},
+        {"name": "--rm", "description": "Remove the container when it exits"},
+        {"name": "--name", "takes_value": true, "description": "Assign a name to the container"},
+        {"name": "--publish", "short": "-p", "takes_value": true, "description": "Publish a container port to the host"},
+        {"name": "--env", "short": "-e", "takes_value": true, "description": "Set environment variables"},
+        {"name": "--volume", "short": "-v", "takes_value": true, "description": "Bind mount a volume"},
+        {"name": "--network", "takes_value": true, "description": "Connect to a network"},
+        {"name": "--restart", "takes_value": true, "enum": ["no", "on-failure", "always", "unless-stopped"], "description": "Restart policy"}]},
+      {"name": "start", "description": "Start one or more stopped containers", "args": [{"name": "container", "kind": "container", "repeatable": true}], "flags": [
+        {"name": "--attach", "short": "-a", "description": "Attach STDOUT/STDERR"}]},
+      {"name": "stop", "description": "Stop one or more running containers", "args": [{"name": "container", "kind": "container", "repeatable": true}], "flags": [
+        {"name": "--time", "short": "-t", "takes_value": true, "description": "Seconds to wait before killing"}]},
+      {"name": "restart", "description": "Restart one or more containers", "args": [{"name": "container", "kind": "container", "repeatable": true}]},
+      {"name": "rm", "description": "Remove one or more containers", "args": [{"name": "container", "kind": "container", "repeatable": true}], "flags": [
+        {"name": "--force", "short": "-f", "description": "Force the removal of a running container"},
+        {"name": "--volumes", "short": "-v", "description": "Remove anonymous volumes"}]},
+      {"name": "rmi", "description": "Remove one or more images", "args": [{"name": "image", "kind": "image", "repeatable": true}], "flags": [
+        {"name": "--force", "short": "-f", "description": "Force removal of the image"}]},
+      {"name": "inspect", "description": "Return low-level information on Docker objects", "args": [{"name": "container", "kind": "container", "repeatable": true}], "flags": [
+        {"name": "--format", "short": "-f", "takes_value": true, "description": "Format output using a template"}]},
+      {"name": "stats", "description": "Display a live stream of container resource usage", "args": [{"name": "container", "kind": "container", "repeatable": true}], "flags": [
+        {"name": "--no-stream", "description": "Disable streaming stats and only pull the first result"},
+        {"name": "--all", "short": "-a", "description": "Show all containers"}]},
+      {"name": "top", "description": "Display the running processes of a container", "args": [{"name": "container", "kind": "container"}]},
+      {"name": "pull", "description": "Download an image from a registry", "args": [{"name": "image", "kind": "image"}]},
+      {"name": "push", "description": "Upload an image to a registry", "args": [{"name": "image", "kind": "image"}]},
+      {"name": "build", "description": "Build an image from a Dockerfile", "args": [{"name": "context", "kind": "any"}], "flags": [
+        {"name": "--tag", "short": "-t", "takes_value": true, "description": "Name and optionally a tag (name:tag)"},
+        {"name": "--file", "short": "-f", "takes_value": true, "description": "Name of the Dockerfile"},
+        {"name": "--no-cache", "description": "Do not use cache when building"}]},
+      {"name": "tag", "description": "Create a tag that refers to an image", "args": [{"name": "source", "kind": "image"}, {"name": "target", "kind": "any"}]},
+      {"name": "cp", "description": "Copy files between a container and the local filesystem", "args": [{"name": "source", "kind": "any"}, {"name": "dest", "kind": "any"}]},
+      {"name": "kill", "description": "Kill one or more running containers", "args": [{"name": "container", "kind": "container", "repeatable": true}]},
+      {"name": "login", "description": "Log in to a registry", "args": [{"name": "server", "kind": "any"}], "flags": [
+        {"name": "--username", "short": "-u", "takes_value": true, "description": "Username"},
+        {"name": "--password-stdin", "description": "Take the password from stdin"}]},
+      {"name": "system", "description": "Manage Docker", "subcommands": [
+        {"name": "df", "description": "Show docker disk usage"},
+        {"name": "prune", "description": "Remove unused data", "flags": [{"name": "--all", "short": "-a", "description": "Remove all unused images"}, {"name": "--volumes", "description": "Prune volumes"}]},
+        {"name": "info", "description": "Display system-wide information"}]},
+      {"name": "network", "description": "Manage networks", "subcommands": [
+        {"name": "ls", "description": "List networks"},
+        {"name": "inspect", "description": "Display detailed information on networks", "args": [{"name": "network", "kind": "any"}]}]},
+      {"name": "volume", "description": "Manage volumes", "subcommands": [
+        {"name": "ls", "description": "List volumes"},
+        {"name": "inspect", "description": "Display detailed information on volumes", "args": [{"name": "volume", "kind": "any"}]},
+        {"name": "prune", "description": "Remove unused local volumes"}]},
+      {"name": "compose", "description": "Define and run multi-container applications", "flags": [
+        {"name": "--file", "short": "-f", "takes_value": true, "description": "Compose configuration files"}],
+        "subcommands": [
+        {"name": "up", "description": "Create and start containers", "flags": [{"name": "--detach", "short": "-d", "description": "Detached mode"}, {"name": "--build", "description": "Build images before starting"}]},
+        {"name": "down", "description": "Stop and remove containers, networks"},
+        {"name": "ps", "description": "List containers"},
+        {"name": "logs", "description": "View output from containers", "flags": [{"name": "--follow", "short": "-f", "description": "Follow log output"}]},
+        {"name": "build", "description": "Build or rebuild services"},
+        {"name": "restart", "description": "Restart service containers"}]},
+      {"name": "version", "description": "Show the Docker version information"},
+      {"name": "info", "description": "Display system-wide information"}
+    ],
+    "templates": [
+      {"text": "docker ps", "description": "List running containers"},
+      {"text": "docker ps -a", "description": "List all containers, including stopped ones"},
+      {"text": "docker logs {container}", "tags": ["diagnostic"], "description": "Show the logs of a container"},
+      {"text": "docker logs --tail 100 {container}", "tags": ["diagnostic"], "description": "Show the last 100 log lines"},
+      {"text": "docker logs -f {container}", "tags": ["interactive"], "description": "Follow the logs of a container"},
+      {"text": "docker inspect {container}", "tags": ["diagnostic"], "description": "Inspect a container"},
+      {"text": "docker exec -it {container} sh", "tags": ["interactive"], "description": "Open a shell inside a container"},
+      {"text": "docker restart {container}", "description": "Restart a container"},
+      {"text": "docker start {container}", "description": "Start a stopped container"},
+      {"text": "docker stop {container}", "description": "Stop a running container"},
+      {"text": "docker rm {container}", "tags": ["destructive"], "description": "Remove a container"},
+      {"text": "docker stats --no-stream", "description": "Show resource usage once"},
+      {"text": "docker stats", "tags": ["interactive"], "description": "Live resource usage"},
+      {"text": "docker top {container}", "description": "Show processes in a container"},
+      {"text": "docker images", "description": "List images"},
+      {"text": "docker run -d {image}", "description": "Run an image in the background"},
+      {"text": "docker run -it --rm {image} sh", "tags": ["interactive"], "description": "Run a throwaway interactive container"},
+      {"text": "docker pull {image}", "description": "Pull an image"},
+      {"text": "docker rmi {image}", "tags": ["destructive"], "description": "Remove an image"},
+      {"text": "docker build -t", "description": "Build and tag an image"},
+      {"text": "docker system df", "description": "Show disk usage"},
+      {"text": "docker system prune", "tags": ["destructive"], "description": "Remove unused data"},
+      {"text": "docker compose up -d", "description": "Start the compose application"},
+      {"text": "docker compose ps", "description": "List compose containers"},
+      {"text": "docker compose logs -f", "tags": ["interactive"], "description": "Follow compose logs"},
+      {"text": "docker compose down", "description": "Stop the compose application"}
+    ]
+  },
+  "probes": [
+    {"kind": "container", "argv": ["docker", "ps", "-a", "--format", "{{json .}}"], "format": "jsonl",
+     "fields": {"name": "Names", "state": "Status", "status": "State", "image": "Image", "id": "ID"}},
+    {"kind": "image", "argv": ["docker", "images", "--format", "{{.Repository}}:{{.Tag}}"], "format": "lines",
+     "regex": "^(?P<name>[^<\\s]+:[^<\\s]+)$"}
+  ],
+  "probe_errors": [
+    {"class": "unreachable", "pattern": "(?i)cannot connect to the docker daemon|is the docker daemon running|error during connect"},
+    {"class": "permission", "pattern": "(?i)permission denied while trying to connect to the docker daemon"}
+  ],
+  "failure_rules": [
+    {"kind": "container", "field": "state", "op": "matches", "pattern": "^Exited \\([1-9][0-9]*\\)"},
+    {"kind": "container", "field": "status", "op": "in", "values": ["dead", "restarting"]},
+    {"kind": "container", "field": "state", "op": "matches", "pattern": "\\(unhealthy\\)"}
+  ],
+  "error_extractors": [
+    {"signal": "no_such_container", "pattern": "(?i)no such container", "boost": ["docker ps -a"]},
+    {"signal": "no_such_image", "pattern": "(?i)(no such image|pull access denied|manifest unknown)", "boost": ["docker images"]},
+    {"signal": "conflict_name", "pattern": "(?i)Conflict\\. The container name .* is already in use", "boost": ["docker ps -a", "docker rm {container}"]},
+    {"signal": "port_in_use", "pattern": "(?i)port is already allocated|address already in use", "boost": ["docker ps"]},
+    {"signal": "daemon_down", "pattern": "(?i)cannot connect to the docker daemon"}
+  ]
+}
