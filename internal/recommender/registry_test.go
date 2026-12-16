@@ -22,10 +22,13 @@ func (stub) Complete(context.Context, core.CompletionRequest, int) []core.Sugges
 func (stub) Observe(core.CommandEvent) {}
 func (stub) Flush() error              { return nil }
 
-func TestRegistry(t *testing.T) {
+func init() { // registered once per test binary (tests may run with -count > 1)
 	recommender.Register("test-stub", func(recommender.Deps) (core.RecommenderStrategy, error) {
 		return stub{"test-stub"}, nil
 	})
+}
+
+func TestRegistry(t *testing.T) {
 	if !recommender.Has("test-stub") || !recommender.Has("default") {
 		t.Fatalf("names %v", recommender.Names())
 	}
@@ -44,8 +47,6 @@ func TestUnknownModel(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "default") || core.ExitCodeOf(err) != core.ExitCodeUsage {
 		t.Fatalf("err %v (code %d)", err, core.ExitCodeOf(err))
 	}
-	var ue *core.UserError
-	_ = ue
 }
 
 func TestDuplicatePanics(t *testing.T) {

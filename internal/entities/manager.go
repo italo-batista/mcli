@@ -42,7 +42,8 @@ type key struct {
 
 type entry struct {
 	ents       []core.Entity
-	fetchedAt  time.Time
+	fetchedAt  time.Time // last successful refresh
+	triedAt    time.Time // last refresh attempt (failures back off for one TTL)
 	err        error
 	refreshing bool
 	done       chan struct{} // closed when the in-flight refresh finishes
@@ -157,8 +158,9 @@ func (m *Manager) get(k key) core.EntitySnapshot {
 		e = &entry{}
 		m.entries[k] = e
 	}
-	stale := e.fetchedAt.IsZero() || m.opts.Now().Sub(e.fetchedAt) > m.opts.TTL
-	if stale {
+	now := m.opts.Now()
+	stale := e.fetchedAt.IsZero() || now.Sub(e.fetchedAt) > m.opts.TTL
+	if stale && (e.triedAt.IsZero() || now.Sub(e.triedAt) > m.opts.TTL) {
 		m.startLocked(k, e, pr)
 	}
 	return core.EntitySnapshot{
@@ -178,6 +180,7 @@ func (m *Manager) startLocked(k key, e *entry, pr core.EntityProbe) chan struct{
 		return nil
 	}
 	e.refreshing = true
+	e.triedAt = m.opts.Now()
 	e.done = make(chan struct{})
 	done := e.done
 	m.wg.Add(1)

@@ -43,7 +43,7 @@ func setup(t *testing.T) (*entities.Manager, *testutil.FakeRunner, *clock) {
 	}
 	c := &clock{t: time.Unix(1_000_000, 0)}
 	m := entities.NewManager([]core.CLIPlugin{p}, entities.Options{
-		TTL: 5 * time.Second, Timeout: 100 * time.Millisecond, Now: c.now, Metrics: telemetry.NewRegistry(),
+		TTL: 5 * time.Second, Timeout: 500 * time.Millisecond, Now: c.now, Metrics: telemetry.NewRegistry(),
 	})
 	t.Cleanup(m.Close)
 	return m, r, c
@@ -94,7 +94,7 @@ func TestTimeoutKeepsPreviousDataAndNotifies(t *testing.T) {
 	m, r, c := setup(t)
 	m.Get("kubectl", "pod", "shop")
 	m.Wait()
-	r.Set(podArgv, testutil.Response{Stdout: []byte(`{}`), Delay: time.Second})
+	r.Set(podArgv, testutil.Response{Stdout: []byte(`{}`), Delay: 3 * time.Second})
 	c.add(6 * time.Second)
 	m.Get("kubectl", "pod", "shop")
 	m.Wait()
@@ -103,13 +103,8 @@ func TestTimeoutKeepsPreviousDataAndNotifies(t *testing.T) {
 	if !errors.As(snap.Err, &pe) || pe.Class != core.ProbeTimeout || len(snap.Entities) != 5 || !snap.Stale {
 		t.Fatalf("snapshot %+v", snap)
 	}
-	select {
-	case n := <-m.Notices():
-		if n.Clear || n.Plugin != "kubectl" || n.Text == "" {
-			t.Fatalf("notice %+v", n)
-		}
-	default:
-		t.Fatal("no notice emitted")
+	if n := recvNotice(t, m); n.Clear || n.Plugin != "kubectl" || n.Text == "" {
+		t.Fatalf("notice %+v", n)
 	}
 }
 
@@ -122,7 +117,7 @@ func TestUnreachableThenRecovered(t *testing.T) {
 	if snap := m.Get("kubectl", "pod", "shop"); !errors.As(snap.Err, &pe) || pe.Class != core.ProbeUnreachable {
 		t.Fatalf("snapshot %+v", snap)
 	}
-	if n := <-m.Notices(); n.Clear {
+	if n := recvNotice(t, m); n.Clear {
 		t.Fatal("first notice should be an error")
 	}
 	// Cluster comes back: next refresh clears the notice automatically.
@@ -130,7 +125,7 @@ func TestUnreachableThenRecovered(t *testing.T) {
 	c.add(6 * time.Second)
 	m.Get("kubectl", "pod", "shop")
 	m.Wait()
-	if n := <-m.Notices(); !n.Clear || n.Plugin != "kubectl" {
+	if n := recvNotice(t, m); !n.Clear || n.Plugin != "kubectl" {
 		t.Fatalf("expected clear notice, got %+v", n)
 	}
 	if snap := m.Get("kubectl", "pod", "shop"); snap.Err != nil || len(snap.Entities) != 5 {
@@ -219,5 +214,40 @@ func TestContextKindServedFromContextProbe(t *testing.T) {
 	snap := m.Get("kubectl", core.KindContext, "")
 	if len(snap.Entities) != 1 || snap.Entities[0].Name != "dev" {
 		t.Fatalf("contexts %+v", snap)
+	}
+}
+
+// recvNotice waits for a notice without ever hanging the test binary.
+func recvNotice(t *testing.T, m *entities.Manager) entities.Notice {
+	t.Helper()
+	select {
+	case n := <-m.Notices():
+		return n
+	case <-time.After(5 * time.Second):
+		t.Fatal("no notice emitted")
+		return entities.Notice{}
+	}
+}
+
+func TestFailingProbeBacksOff(t *testing.T) {
+	m, r, c := setup(t)
+	r.Set(podArgv, testutil.Response{Stderr: []byte("The connection to the server 127.0.0.1:6443 was refused"), Err: errors.New("exit status 1")})
+	for i := 0; i < 10; i++ {
+		m.Get("kubectl", "pod", "shop")
+		m.Wait()
+	}
+	if n := r.CallCount(podArgv); n != 1 {
+		t.Fatalf("failing probe retried %d times within one TTL", n)
+	}
+	c.add(6 * time.Second)
+	m.Get("kubectl", "pod", "shop")
+	m.Wait()
+	if n := r.CallCount(podArgv); n != 2 {
+		t.Fatalf("no retry after TTL: %d", n)
+	}
+	m.Refresh("kubectl", "shop") // explicit refresh after a command is never throttled
+	m.Wait()
+	if n := r.CallCount(podArgv); n != 3 {
+		t.Fatalf("explicit refresh skipped: %d", n)
 	}
 }
