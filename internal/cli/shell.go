@@ -29,10 +29,16 @@ func (a *App) shellCmd() *cobra.Command {
 }
 
 // loadPlugins returns the verified active plugins, reporting broken ones on stderr.
-func (a *App) loadPlugins() []core.CLIPlugin {
+func (a *App) loadPlugins() []core.CLIPlugin { return a.loadPluginsTo(true) }
+
+// loadPluginsTo loads plugins; with report=false problems are only logged (used while
+// the TUI owns the terminal).
+func (a *App) loadPluginsTo(report bool) []core.CLIPlugin {
 	loaded, errs := a.store().LoadActive(a.Runner)
 	for _, err := range errs {
-		fmt.Fprintf(a.Err, "⚠ %s\n", err)
+		if report {
+			fmt.Fprintf(a.Err, "⚠ %s\n", err)
+		}
 		a.Logger.Warn("plugin not loaded", "err", err.Error())
 	}
 	out := make([]core.CLIPlugin, 0, len(loaded))
@@ -102,7 +108,7 @@ func (a *App) runShell(ctx context.Context) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	go s.AutoFlush(ctx, shell.FlushInterval)
-	m := shell.NewModel(ctx, s, nil)
+	m := shell.NewModel(ctx, s, nil).WithReloader(&shell.Reloader{Path: a.Dirs.InstalledFile(), Load: func() []core.CLIPlugin { return a.loadPluginsTo(false) }})
 	p := tea.NewProgram(m, tea.WithInput(a.In), tea.WithOutput(a.Out), tea.WithContext(ctx))
 	_, err = p.Run()
 	a.Logger.Info("session end", "session", s.ID(), "duration_ms", time.Since(start).Milliseconds())

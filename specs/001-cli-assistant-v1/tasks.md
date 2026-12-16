@@ -209,11 +209,11 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 **Independent Test**: quickstart.md Scenarios 2 and 4.
 
-- [ ] T072 [P] [US5] Write tests for update (per-plugin atomic, continue on error, non-zero exit if any failed), remove, `--file --sha256`, offline errors mentioning `--file` in `internal/cli/plugin_manage_test.go`
-- [ ] T073 [US5] Implement `mcli update plugins [name…]` in `internal/cli/plugin_update.go`
-- [ ] T074 [US5] Implement `mcli remove plugin <name>` in `internal/cli/plugin_remove.go`
-- [ ] T075 [US5] Implement `add plugin --file <path> --sha256 <hex>` path in `internal/cli/plugin_add.go` reusing installer verification
-- [ ] T076 [US5] Implement installed-state change detection in running session (stat `installed.json` mtime at each prompt → reload plugins, rebuild BM25) in `internal/shell/reload.go` with test `internal/shell/reload_test.go`
+- [X] T072 [P] [US5] Write tests for update (per-plugin atomic, continue on error, non-zero exit if any failed), remove, `--file --sha256`, offline errors mentioning `--file` in `internal/cli/plugin_manage_test.go`
+- [X] T073 [US5] Implement `mcli update plugins [name…]` in `internal/cli/plugin_update.go`
+- [X] T074 [US5] Implement `mcli remove plugin <name>` in `internal/cli/plugin_remove.go`
+- [X] T075 [US5] Implement `add plugin --file <path> --sha256 <hex>` path in `internal/cli/plugin_add.go` reusing installer verification
+- [X] T076 [US5] Implement installed-state change detection in running session (stat `installed.json` mtime at each prompt → reload plugins, rebuild BM25) in `internal/shell/reload.go` with test `internal/shell/reload_test.go`
 
 ---
 

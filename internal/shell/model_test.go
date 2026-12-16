@@ -24,7 +24,7 @@ func (r *recorder) exec(rt Route, dir string) tea.Cmd {
 	return nil // the test delivers DoneMsg itself
 }
 
-func newTestModel(t *testing.T, names ...string) (*Model, *recorder, *Session) {
+func testPlugins(t *testing.T, names ...string) []core.CLIPlugin {
 	t.Helper()
 	var ps []core.CLIPlugin
 	for _, n := range names {
@@ -34,6 +34,12 @@ func newTestModel(t *testing.T, names ...string) (*Model, *recorder, *Session) {
 		}
 		ps = append(ps, p)
 	}
+	return ps
+}
+
+func newTestModel(t *testing.T, names ...string) (*Model, *recorder, *Session) {
+	t.Helper()
+	ps := testPlugins(t, names...)
 	st, err := defaultmodel.New(recommender.Deps{Metrics: telemetry.NewRegistry()})
 	if err != nil {
 		t.Fatal(err)

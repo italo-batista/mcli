@@ -63,6 +63,8 @@ type Model struct {
 	width    int
 	quitting bool
 
+	reloader *Reloader
+
 	// completion state (autocomplete)
 	comp    []core.Suggestion
 	compSel int
@@ -77,10 +79,17 @@ func NewModel(ctx context.Context, s *Session, exec Executor) *Model {
 	return &Model{s: s, exec: exec, ctx: ctx, histIdx: -1, width: 80}
 }
 
+// WithReloader enables live plugin reload.
+func (m *Model) WithReloader(r *Reloader) *Model {
+	m.reloader = r
+	r.Prime()
+	return m
+}
+
 // Init implements tea.Model: cold-start suggestions and notice subscription.
 func (m *Model) Init() tea.Cmd {
 	m.s.Warmup()
-	return tea.Batch(m.suggest(), m.waitNotice())
+	return tea.Batch(m.suggest(), m.waitNotice(), m.reloadTick())
 }
 
 // Line returns the current input (tests).
@@ -136,7 +145,17 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.finished(msg)
 	case finishedMsg:
 		m.running = false
+		if m.reloader != nil {
+			return m, tea.Batch(m.suggest(), m.checkReload())
+		}
 		return m, m.suggest()
+	case reloadTickMsg:
+		if m.running {
+			return m, m.reloadTick()
+		}
+		return m, tea.Batch(m.checkReload(), m.reloadTick())
+	case reloadedMsg:
+		return m, m.applyReload(msg.plugins)
 	case tea.KeyMsg:
 		if m.running {
 			return m, nil

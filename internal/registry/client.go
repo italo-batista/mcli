@@ -371,3 +371,6 @@ func FileURL(p string) string {
 	abs, _ := filepath.Abs(p)
 	return (&url.URL{Scheme: "file", Path: abs}).String()
 }
+
+// CompareVersions compares two semver strings (with or without a leading "v").
+func CompareVersions(a, b string) int { return semver.Compare(vp(a), vp(b)) }
