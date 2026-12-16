@@ -113,10 +113,10 @@ func (a *App) printPlugins(l pluginList) {
 		if !l.IndexFetched.IsZero() {
 			msg += fmt.Sprintf(" (showing cached list from %s)", l.IndexFetched.Local().Format(time.RFC822))
 		}
-		fmt.Fprintln(a.Err, msg)
+		_, _ = fmt.Fprintln(a.Err, msg)
 	}
 	tw := tabwriter.NewWriter(a.Out, 0, 2, 2, ' ', 0)
-	fmt.Fprintln(tw, "NAME\tSTATUS\tINSTALLED\tLATEST\tDESCRIPTION")
+	_, _ = fmt.Fprintln(tw, "NAME\tSTATUS\tINSTALLED\tLATEST\tDESCRIPTION")
 	for _, r := range l.Plugins {
 		status := "available"
 		switch {
@@ -137,10 +137,10 @@ func (a *App) printPlugins(l pluginList) {
 		if inst == "" {
 			inst = "-"
 		}
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", r.Name, status, inst, latest, r.Description)
+		_, _ = fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", r.Name, status, inst, latest, r.Description)
 	}
 	_ = tw.Flush()
 	if len(l.Plugins) == 0 {
-		fmt.Fprintln(a.Out, "no plugins installed or available")
+		_, _ = fmt.Fprintln(a.Out, "no plugins installed or available")
 	}
 }

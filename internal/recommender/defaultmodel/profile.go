@@ -170,7 +170,7 @@ func MergeIntoFile(path string, delta *Profile) (*Profile, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer l.Unlock()
+	defer func() { _ = l.Unlock() }()
 	disk, err := LoadProfile(path)
 	if err != nil && !errors.Is(err, ErrCorruptProfile) {
 		return nil, err
@@ -188,7 +188,7 @@ func ClearProfile(path string) error {
 	if err != nil {
 		return err
 	}
-	defer l.Unlock()
+	defer func() { _ = l.Unlock() }()
 	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}

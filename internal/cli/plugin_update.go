@@ -39,7 +39,7 @@ func (a *App) updatePlugins(ctx context.Context, names []string) error {
 		}
 	}
 	if len(names) == 0 {
-		fmt.Fprintln(a.Out, "No plugins installed — run `mcli init` first.")
+		_, _ = fmt.Fprintln(a.Out, "No plugins installed — run `mcli init` first.")
 		return nil
 	}
 	c := a.registryClient()
@@ -52,21 +52,21 @@ func (a *App) updatePlugins(ctx context.Context, names []string) error {
 		cur, ok := st.Find(name)
 		if !ok {
 			failed = append(failed, core.NewUserError(core.ExitCodeNotFound, fmt.Sprintf("plugin %q is not installed", name), "", "install it with `mcli add plugin "+name+"`", nil))
-			fmt.Fprintf(a.Err, "✗ %s: not installed\n", name)
+			_, _ = fmt.Fprintf(a.Err, "✗ %s: not installed\n", name)
 			continue
 		}
 		_, v, err := ix.Select(name, "")
 		if err != nil {
 			if cur.Source == "file" {
-				fmt.Fprintf(a.Out, "- %s %s: installed from a file and not in the registry, skipped\n", name, cur.Version)
+				_, _ = fmt.Fprintf(a.Out, "- %s %s: installed from a file and not in the registry, skipped\n", name, cur.Version)
 				continue
 			}
 			failed = append(failed, err)
-			fmt.Fprintf(a.Err, "✗ %s: %s\n", name, err)
+			_, _ = fmt.Fprintf(a.Err, "✗ %s: %s\n", name, err)
 			continue
 		}
 		if registry.CompareVersions(v.Version, cur.Version) <= 0 {
-			fmt.Fprintf(a.Out, "= %s %s is up to date\n", name, cur.Version)
+			_, _ = fmt.Fprintf(a.Out, "= %s %s is up to date\n", name, cur.Version)
 			continue
 		}
 		b, err := c.Download(ctx, v)
@@ -75,10 +75,10 @@ func (a *App) updatePlugins(ctx context.Context, names []string) error {
 		}
 		if err != nil {
 			failed = append(failed, err)
-			fmt.Fprintf(a.Err, "✗ %s: %s (kept %s)\n", name, err, cur.Version)
+			_, _ = fmt.Fprintf(a.Err, "✗ %s: %s (kept %s)\n", name, err, cur.Version)
 			continue
 		}
-		fmt.Fprintf(a.Out, "✓ %s %s → %s\n", name, cur.Version, v.Version)
+		_, _ = fmt.Fprintf(a.Out, "✓ %s %s → %s\n", name, cur.Version, v.Version)
 		a.Logger.Info("plugin updated", "plugin", name, "from", cur.Version, "to", v.Version)
 	}
 	switch len(failed) {

@@ -94,7 +94,7 @@ func (c *PTYCommand) Run() error {
 		c.fail(err)
 		return nil
 	}
-	defer ptmx.Close()
+	defer func() { _ = ptmx.Close() }()
 
 	if isTTY {
 		if old, err := term.MakeRaw(int(inFile.Fd())); err == nil {
@@ -120,7 +120,7 @@ func (c *PTYCommand) Run() error {
 	input := c.stdin
 	if isTTY && inFile.Name() != "/dev/tty" {
 		if tty, err := os.Open("/dev/tty"); err == nil {
-			defer tty.Close()
+			defer func() { _ = tty.Close() }()
 			input = tty
 		}
 	}
@@ -155,7 +155,7 @@ func (c *PTYCommand) Run() error {
 	if crErr == nil {
 		cr.Cancel()
 		inWG.Wait()
-		cr.Close()
+		_ = cr.Close()
 	}
 	return nil
 }

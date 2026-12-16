@@ -20,7 +20,7 @@ func BuildDist(in, out, baseURL string, now time.Time) (*Index, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := os.MkdirAll(out, 0o755); err != nil {
+	if err := os.MkdirAll(out, 0o755); err != nil { //nolint:gosec // registry output is a public artifact
 		return nil, err
 	}
 	ix := &Index{SchemaVersion: IndexSchemaVersion, GeneratedAt: now}
@@ -36,7 +36,7 @@ func BuildDist(in, out, baseURL string, now time.Time) (*Index, error) {
 			return nil, fmt.Errorf("%s: package name %q must match its directory", e.Name(), p.Name)
 		}
 		file := fmt.Sprintf("%s-%s.json", p.Name, p.Version)
-		if err := os.WriteFile(filepath.Join(out, file), b, 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(out, file), b, 0o644); err != nil { //nolint:gosec // public artifact
 			return nil, err
 		}
 		u := file
@@ -60,7 +60,7 @@ func BuildDist(in, out, baseURL string, now time.Time) (*Index, error) {
 	if _, err := DecodeIndex(ib); err != nil {
 		return nil, fmt.Errorf("generated index invalid: %w", err)
 	}
-	return ix, os.WriteFile(filepath.Join(out, "index.json"), append(ib, '\n'), 0o644)
+	return ix, os.WriteFile(filepath.Join(out, "index.json"), append(ib, '\n'), 0o644) //nolint:gosec // public artifact
 }
 
 // assemble merges priors into the plugin source and validates the result.

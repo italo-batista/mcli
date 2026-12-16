@@ -244,7 +244,7 @@ func TestQuickstartInteractive(t *testing.T) {
 	s.do("echo still-alive", "still-alive")
 
 	// Scenario 9: passthrough and built-ins.
-	m = s.mark()
+	s.mark()
 	s.typeLine("cd /tmp")
 	time.Sleep(200 * time.Millisecond)
 	s.do("pwd | cat", "/tmp\r\n")

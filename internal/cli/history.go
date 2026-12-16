@@ -28,7 +28,7 @@ func (a *App) historyCmd() *cobra.Command {
 				return core.NewUserError(core.ExitCodeGeneric, "cannot clear personalization", err.Error(), "check permissions of "+a.Dirs.Data, err)
 			}
 			a.Logger.Info("history cleared")
-			fmt.Fprintln(a.Out, "✓ History and personalization cleared. Suggestions now use plugin priors only.")
+			_, _ = fmt.Fprintln(a.Out, "✓ History and personalization cleared. Suggestions now use plugin priors only.")
 			return nil
 		},
 	}

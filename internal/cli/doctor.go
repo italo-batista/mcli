@@ -172,18 +172,18 @@ func (a *App) reportProbe(plugin, kind string, ents []core.Entity, err error, ad
 
 func (a *App) printDoctor(r DoctorReport) {
 	icons := map[string]string{"ok": "✓", "warn": "!", "fail": "✗"}
-	fmt.Fprintf(a.Out, "mcli %s\n", r.Version)
+	_, _ = fmt.Fprintf(a.Out, "mcli %s\n", r.Version)
 	for _, c := range r.Checks {
-		fmt.Fprintf(a.Out, "%s %-28s %s\n", icons[c.Status], c.Name, c.Detail)
+		_, _ = fmt.Fprintf(a.Out, "%s %-28s %s\n", icons[c.Status], c.Name, c.Detail)
 		if c.Next != "" && c.Status != "ok" {
-			fmt.Fprintf(a.Out, "  → %s\n", c.Next)
+			_, _ = fmt.Fprintf(a.Out, "  → %s\n", c.Next)
 		}
 	}
-	fmt.Fprintf(a.Out, "\nfiles: config %s · log %s · metrics %s\n", r.Paths["config"], r.Paths["log"], r.Paths["metrics"])
+	_, _ = fmt.Fprintf(a.Out, "\nfiles: config %s · log %s · metrics %s\n", r.Paths["config"], r.Paths["log"], r.Paths["metrics"])
 	if len(r.Metrics) > 0 {
-		fmt.Fprintln(a.Out, "\nlocal latency (all sessions):")
+		_, _ = fmt.Fprintln(a.Out, "\nlocal latency (all sessions):")
 		for _, m := range r.Metrics {
-			fmt.Fprintf(a.Out, "  %-12s %-14s %-22s %-12s n=%-6d p50=%.1fms p95=%.1fms\n", m.Component, m.Operation, m.Provider, m.Status, m.Count, m.P50MS, m.P95MS)
+			_, _ = fmt.Fprintf(a.Out, "  %-12s %-14s %-22s %-12s n=%-6d p50=%.1fms p95=%.1fms\n", m.Component, m.Operation, m.Provider, m.Status, m.Count, m.P50MS, m.P95MS)
 		}
 	}
 }

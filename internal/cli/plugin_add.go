@@ -88,20 +88,20 @@ func (a *App) addFromFile(file, sha string) error {
 // reportInstalled prints the installed version, the commands its probes will run
 // (FR-007) and a warning when the target binary is missing (FR-005b).
 func (a *App) reportInstalled(pkg *plugin.Package, sha string) {
-	fmt.Fprintf(a.Out, "✓ installed %s %s (sha256 %s…)\n", pkg.Name, pkg.Version, strings.ToLower(sha)[:12])
-	fmt.Fprintln(a.Out, "  to discover live entities it will run (no shell, read-only):")
+	_, _ = fmt.Fprintf(a.Out, "✓ installed %s %s (sha256 %s…)\n", pkg.Name, pkg.Version, strings.ToLower(sha)[:12])
+	_, _ = fmt.Fprintln(a.Out, "  to discover live entities it will run (no shell, read-only):")
 	seen := map[string]bool{}
 	for _, list := range [][]plugin.ProbeDef{pkg.ContextProbes, pkg.Probes} {
 		for _, p := range list {
 			line := strings.Join(p.Argv, " ")
 			if !seen[line] {
 				seen[line] = true
-				fmt.Fprintf(a.Out, "    %s\n", line)
+				_, _ = fmt.Fprintf(a.Out, "    %s\n", line)
 			}
 		}
 	}
 	if _, err := a.Runner.LookPath(pkg.Binary); err != nil {
-		fmt.Fprintf(a.Err, "! %s is not on your PATH — the plugin is installed, but live %s names stay disabled until it is available.\n", pkg.Binary, pkg.Name)
+		_, _ = fmt.Fprintf(a.Err, "! %s is not on your PATH — the plugin is installed, but live %s names stay disabled until it is available.\n", pkg.Binary, pkg.Name)
 	}
 	if a.Logger != nil {
 		a.Logger.Info("plugin installed", "plugin", pkg.Name, "version", pkg.Version)

@@ -51,20 +51,22 @@ release:
   draft: false
   prerelease: auto
 
-brews:
+# Homebrew Cask (GoReleaser deprecated `brews` formulas in favor of casks).
+homebrew_casks:
   - name: mcli
     repository:
       owner: italo-batista
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
-    directory: Formula
+    directory: Casks
     homepage: https://github.com/italo-batista/mcli
     description: Interactive assistant for docker and kubectl with contextual autocomplete — no LLM, fully local
     license: GPL-3.0-only
     commit_author:
       name: mcli-release-bot
       email: noreply@github.com
-    install: |
-      bin.install "mcli"
-    test: |
-      assert_match version.to_s, shell_output("#{bin}/mcli version")
+    hooks:
+      post:
+        # The binary is not notarized: drop the quarantine flag so Gatekeeper lets it run.
+        install_steps: |
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/mcli"]

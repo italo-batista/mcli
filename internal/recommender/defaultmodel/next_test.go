@@ -231,7 +231,7 @@ func TestNextTelemetry(t *testing.T) {
 	snap := reg.Snapshot()
 	found := false
 	for _, c := range snap.Counters {
-		if c.Labels.Component == "recommender" && c.Labels.Operation == "next" && c.Labels.Provider == "default" {
+		if c.Component == "recommender" && c.Operation == "next" && c.Provider == "default" {
 			found = true
 		}
 	}

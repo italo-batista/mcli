@@ -11,7 +11,7 @@ These steps happen outside this repository. A maintainer with admin rights on
    points to
    `https://github.com/italo-batista/mcli/releases/download/registry/index.json`.
 2. **Homebrew tap.** Create the public repository `italo-batista/homebrew-tap` with an
-   empty `Formula/` directory.
+   empty `Casks/` directory (GoReleaser publishes a Homebrew Cask; its `brews` formulas are deprecated).
 3. **Tap token.** Create a fine-grained token with *Contents: read & write* on
    `homebrew-tap` only. Store it as the `HOMEBREW_TAP_GITHUB_TOKEN` secret of
    `italo-batista/mcli`.
@@ -25,12 +25,12 @@ These steps happen outside this repository. A maintainer with admin rights on
 3. Tag and push: `git tag v$(cat VERSION) && git push origin v$(cat VERSION)`.
 4. The `release` workflow checks that the tag matches `VERSION`, then runs GoReleaser. It
    builds static binaries for darwin/linux × amd64/arm64 (CGO disabled), creates archives
-   and `checksums.txt`, publishes the GitHub release, and pushes `Formula/mcli.rb` to the
+   and `checksums.txt`, publishes the GitHub release, and pushes `Casks/mcli.rb` to the
    tap.
 5. Verify the install:
    `brew install italo-batista/tap/mcli && mcli version && mcli doctor`.
 
-`packaging/homebrew/mcli.rb.tmpl` describes the formula, in case it ever has to be
+`packaging/homebrew/mcli.rb.tmpl` is a formula equivalent to the cask, in case it ever has to be
 published by hand.
 
 ## Publishing plugin updates

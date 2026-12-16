@@ -186,8 +186,8 @@ func isUsageError(err error) bool {
 }
 
 func printError(w io.Writer, err error) {
-	fmt.Fprintf(w, "✗ %s\n", err.Error())
+	_, _ = fmt.Fprintf(w, "✗ %s\n", err.Error())
 	if strings.Contains(err.Error(), "unknown shorthand flag") {
-		fmt.Fprintln(w, "  → values that start with '-' must follow `--`, e.g. `mcli config set probe.timeout -- -1s`")
+		_, _ = fmt.Fprintln(w, "  → values that start with '-' must follow `--`, e.g. `mcli config set probe.timeout -- -1s`")
 	}
 }

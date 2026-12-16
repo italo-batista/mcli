@@ -37,7 +37,7 @@ func (a *App) loadPluginsTo(report bool) []core.CLIPlugin {
 	loaded, errs := a.store().LoadActive(a.Runner)
 	for _, err := range errs {
 		if report {
-			fmt.Fprintf(a.Err, "⚠ %s\n", err)
+			_, _ = fmt.Fprintf(a.Err, "⚠ %s\n", err)
 		}
 		a.Logger.Warn("plugin not loaded", "err", err.Error())
 	}
@@ -50,14 +50,14 @@ func (a *App) loadPluginsTo(report bool) []core.CLIPlugin {
 
 // buildSession assembles the session from configuration, plugins and the strategy.
 func (a *App) buildSession(plugins []core.CLIPlugin) (*shell.Session, error) {
-	strat, err := recommender.New(a.Cfg.Model(), recommender.Deps{
+	strategy, err := recommender.New(a.Cfg.Model(), recommender.Deps{
 		Plugins: plugins, ProfilePath: a.Dirs.ProfileFile(), Metrics: telemetry.Default,
 	})
 	if err != nil {
 		return nil, err
 	}
-	if w, ok := strat.(interface{ Warning() error }); ok && w.Warning() != nil {
-		fmt.Fprintf(a.Err, "⚠ %s\n", w.Warning())
+	if w, ok := strategy.(interface{ Warning() error }); ok && w.Warning() != nil {
+		_, _ = fmt.Fprintf(a.Err, "⚠ %s\n", w.Warning())
 	}
 	var hist *history.Store
 	if a.Cfg.HistoryEnabled() {
@@ -72,7 +72,7 @@ func (a *App) buildSession(plugins []core.CLIPlugin) (*shell.Session, error) {
 		TTL: a.Cfg.CacheTTL(), Timeout: a.Cfg.ProbeTimeout(), Metrics: telemetry.Default,
 	})
 	return shell.NewSession(shell.Options{
-		Dir: dir, Home: home, Plugins: plugins, Entities: ents, Strategy: strat,
+		Dir: dir, Home: home, Plugins: plugins, Entities: ents, Strategy: strategy,
 		History: hist, Limit: a.Cfg.SuggestionsMax(), Logger: a.Logger,
 	}), nil
 }
@@ -88,14 +88,14 @@ func (a *App) runShell(ctx context.Context) error {
 	}
 	plugins := a.loadPlugins()
 	if len(plugins) == 0 {
-		fmt.Fprintln(a.Out, "No plugins installed — run `mcli init` or `mcli add plugin docker` to get suggestions.")
-		fmt.Fprintln(a.Out, "Commands still run through your shell.")
+		_, _ = fmt.Fprintln(a.Out, "No plugins installed — run `mcli init` or `mcli add plugin docker` to get suggestions.")
+		_, _ = fmt.Fprintln(a.Out, "Commands still run through your shell.")
 	} else {
 		names := make([]string, len(plugins))
 		for i, p := range plugins {
 			names[i] = p.Name() + " " + p.Version()
 		}
-		fmt.Fprintf(a.Out, "mcli %s · plugins: %v · type `help` for keys, `exit` to leave\n", a.Info.Version, names)
+		_, _ = fmt.Fprintf(a.Out, "mcli %s · plugins: %v · type `help` for keys, `exit` to leave\n", a.Info.Version, names)
 	}
 	s, err := a.buildSession(plugins)
 	if err != nil {

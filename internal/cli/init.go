@@ -66,7 +66,7 @@ func (a *App) runInit(ctx context.Context, list string, nonInteractive, yes bool
 			return core.NewUserError(core.ExitCodeUsage, "init needs a terminal to ask which plugins to install", "",
 				"run `mcli init --plugins docker,kubectl --yes`", nil)
 		}
-		fmt.Fprintln(a.Out, "Which CLIs should mcli assist you with?")
+		_, _ = fmt.Fprintln(a.Out, "Which CLIs should mcli assist you with?")
 		var def []string
 		for i, n := range names {
 			mark := " "
@@ -75,9 +75,9 @@ func (a *App) runInit(ctx context.Context, list string, nonInteractive, yes bool
 				def = append(def, n)
 			}
 			p, _ := ix.Find(n)
-			fmt.Fprintf(a.Out, "  [%s] %d) %-10s %s\n", mark, i+1, n, p.Description)
+			_, _ = fmt.Fprintf(a.Out, "  [%s] %d) %-10s %s\n", mark, i+1, n, p.Description)
 		}
-		fmt.Fprintf(a.Out, "Enter numbers or names separated by commas [%s]: ", strings.Join(def, ","))
+		_, _ = fmt.Fprintf(a.Out, "Enter numbers or names separated by commas [%s]: ", strings.Join(def, ","))
 		line, _ := in.ReadString('\n')
 		line = strings.TrimSpace(line)
 		if line == "" {
@@ -120,7 +120,7 @@ func (a *App) runInit(ctx context.Context, list string, nonInteractive, yes bool
 			continue
 		}
 		if !yes {
-			fmt.Fprintf(a.Out, "Remove plugin %s? Your learned history is kept. [y/N]: ", n)
+			_, _ = fmt.Fprintf(a.Out, "Remove plugin %s? Your learned history is kept. [y/N]: ", n)
 			ans, _ := in.ReadString('\n')
 			if a := strings.ToLower(strings.TrimSpace(ans)); a != "y" && a != "yes" {
 				continue
@@ -129,16 +129,16 @@ func (a *App) runInit(ctx context.Context, list string, nonInteractive, yes bool
 		if err := a.store().Remove(n); err != nil {
 			return err
 		}
-		fmt.Fprintf(a.Out, "✓ removed %s\n", n)
+		_, _ = fmt.Fprintf(a.Out, "✓ removed %s\n", n)
 	}
 	for _, n := range names {
 		if want[n] && installed[n] {
-			fmt.Fprintf(a.Out, "✓ %s already installed\n", n)
+			_, _ = fmt.Fprintf(a.Out, "✓ %s already installed\n", n)
 		}
 	}
 	if len(failed) > 0 {
 		return core.NewUserError(core.ExitCodeGeneric, "some plugins could not be installed: "+strings.Join(failed, ", "), "", "retry with `mcli add plugin <name>`", nil)
 	}
-	fmt.Fprintln(a.Out, "\nReady. Run `mcli` to start the interactive session.")
+	_, _ = fmt.Fprintln(a.Out, "\nReady. Run `mcli` to start the interactive session.")
 	return nil
 }

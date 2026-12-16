@@ -17,7 +17,7 @@ func (a *App) confirm(question string, yes bool) error {
 	if a.IsTTY == nil || !a.IsTTY() {
 		return core.NewUserError(core.ExitCodeUsage, "confirmation required", "no terminal to ask", "re-run with --yes", nil)
 	}
-	fmt.Fprintf(a.Out, "%s [y/N]: ", question)
+	_, _ = fmt.Fprintf(a.Out, "%s [y/N]: ", question)
 	ans, _ := bufio.NewReader(a.In).ReadString('\n')
 	if a := strings.ToLower(strings.TrimSpace(ans)); a != "y" && a != "yes" {
 		return core.NewUserError(core.ExitCodeGeneric, "cancelled", "", "nothing was changed", nil)

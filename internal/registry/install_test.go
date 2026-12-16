@@ -98,7 +98,7 @@ func TestIndexPackageMismatchRejected(t *testing.T) {
 	}
 	found := false
 	for _, ctr := range s.Metrics.Snapshot().Counters {
-		if ctr.Labels.Operation == "install" && ctr.Labels.Status == "verification_failed" {
+		if ctr.Operation == "install" && ctr.Status == "verification_failed" {
 			found = true
 		}
 	}

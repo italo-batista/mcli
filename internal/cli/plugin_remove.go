@@ -17,7 +17,7 @@ func (a *App) removePluginCmd() *cobra.Command {
 				return err
 			}
 			a.Logger.Info("plugin removed", "plugin", args[0])
-			fmt.Fprintf(a.Out, "✓ removed %s (suggestions for it stop immediately; learned history kept)\n", args[0])
+			_, _ = fmt.Fprintf(a.Out, "✓ removed %s (suggestions for it stop immediately; learned history kept)\n", args[0])
 			return nil
 		},
 	}

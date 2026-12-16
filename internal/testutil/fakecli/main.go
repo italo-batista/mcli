@@ -49,7 +49,7 @@ func main() {
 	case "kubectl":
 		os.Exit(kubectl(scenario, os.Args[1:], args))
 	default:
-		fmt.Fprintf(os.Stderr, "fakecli: unknown tool %q\n", tool)
+		_, _ = fmt.Fprintf(os.Stderr, "fakecli: unknown tool %q\n", tool)
 		os.Exit(127)
 	}
 }
@@ -59,7 +59,7 @@ func isProbe(args string) bool {
 }
 
 func fail(msg string) int {
-	fmt.Fprintln(os.Stderr, msg)
+	_, _ = fmt.Fprintln(os.Stderr, msg)
 	return 1
 }
 

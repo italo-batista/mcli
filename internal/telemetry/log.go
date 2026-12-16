@@ -100,7 +100,7 @@ func NewLogger(o LogOptions) (*slog.Logger, io.Closer) {
 	if o.Debug || os.Getenv("MCLI_DEBUG") == "1" {
 		level = slog.LevelDebug
 	}
-	var w io.Writer = io.Discard
+	w := io.Writer(io.Discard)
 	var closer io.Closer = nopCloser{}
 	if o.Path != "" {
 		rf := &RotatingFile{Path: o.Path, MaxBytes: 5 << 20, Keep: 3}

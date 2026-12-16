@@ -24,7 +24,7 @@ func main() {
 	flag.Parse()
 	ix, err := registry.BuildDist(*in, *out, *base, time.Now().UTC())
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "registry-build:", err)
+		_, _ = fmt.Fprintln(os.Stderr, "registry-build:", err)
 		os.Exit(1)
 	}
 	for _, p := range ix.Plugins {

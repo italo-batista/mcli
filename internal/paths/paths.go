@@ -58,7 +58,7 @@ func (d Dirs) Ensure() error {
 		if err := os.MkdirAll(p, 0o700); err != nil {
 			return fmt.Errorf("create %s: %w", p, err)
 		}
-		if err := os.Chmod(p, 0o700); err != nil {
+		if err := os.Chmod(p, 0o700); err != nil { //nolint:gosec // G302: p is a directory; 0700 is owner-only
 			return fmt.Errorf("chmod %s: %w", p, err)
 		}
 	}

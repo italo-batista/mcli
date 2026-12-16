@@ -91,7 +91,7 @@ func TestFetchIndexAndCache(t *testing.T) {
 		t.Fatalf("cache %v %v %v", cached, at, err)
 	}
 	snap := c.Metrics.Snapshot()
-	if len(snap.Counters) == 0 || snap.Counters[0].Labels.Operation != "fetch_index" {
+	if len(snap.Counters) == 0 || snap.Counters[0].Operation != "fetch_index" {
 		t.Fatalf("telemetry not recorded: %+v", snap)
 	}
 }

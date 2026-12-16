@@ -17,6 +17,7 @@ linters:
     gosec:
       excludes:
         - G204 # subprocess launched with variable: target CLIs are executed by design (argv, no shell)
+        - G304 # file paths come from mcli's own data dirs or explicit user flags (--file), by design
   exclusions:
     rules:
       - path: _test\.go

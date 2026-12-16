@@ -30,7 +30,7 @@ func (a *App) configCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			fmt.Fprintln(a.Out, v)
+			_, _ = fmt.Fprintln(a.Out, v)
 			return nil
 		},
 	}
@@ -70,7 +70,7 @@ func (a *App) printConfig() {
 		if kv.IsDefault {
 			mark = "  (default)"
 		}
-		fmt.Fprintf(a.Out, "%s = %s%s\n", kv.Key, kv.Value, mark)
+		_, _ = fmt.Fprintf(a.Out, "%s = %s%s\n", kv.Key, kv.Value, mark)
 	}
 }
 
@@ -96,6 +96,6 @@ func (a *App) setConfig(key, value string) error {
 	a.Cfg = cfg
 	v, _ := cfg.Get(key)
 	a.Logger.Info("config set", "key", key)
-	fmt.Fprintf(a.Out, "%s = %s\n", key, v)
+	_, _ = fmt.Fprintf(a.Out, "%s = %s\n", key, v)
 	return nil
 }
