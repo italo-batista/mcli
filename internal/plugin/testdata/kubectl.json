@@ -1,0 +1,53 @@
+{
+  "plugin_api_version": 1,
+  "name": "kubectl",
+  "version": "1.0.0",
+  "description": "Kubernetes CLI assistance (test fixture)",
+  "binary": "kubectl",
+  "catalog": {
+    "global_flags": [
+      {"name": "--namespace", "short": "-n", "takes_value": true, "value_kind": "namespace", "description": "Namespace scope"},
+      {"name": "--context", "takes_value": true, "value_kind": "context", "description": "Kubeconfig context"}
+    ],
+    "commands": [
+      {"name": "get", "description": "Display one or many resources", "signature_arg": 0,
+       "args": [{"name": "resource", "kind": "enum", "enum": ["pods", "namespaces", "deployments", "events"], "canonical": {"po": "pods", "pod": "pods", "ns": "namespaces", "deploy": "deployments"}},
+                {"name": "name", "kind_from": {"pods": "pod", "namespaces": "namespace"}}],
+       "flags": [{"name": "--output", "short": "-o", "takes_value": true, "enum": ["json", "yaml", "wide", "name"]}, {"name": "--all-namespaces", "short": "-A"}]},
+      {"name": "describe", "description": "Show details of a resource", "signature_arg": 0,
+       "args": [{"name": "resource", "kind": "enum", "enum": ["pods", "deployments"], "canonical": {"po": "pods", "pod": "pods", "deploy": "deployments"}},
+                {"name": "name", "kind_from": {"pods": "pod"}}]},
+      {"name": "logs", "description": "Print the logs for a container in a pod", "args": [{"name": "pod", "kind": "pod"}],
+       "flags": [{"name": "--follow", "short": "-f", "description": "Stream logs"}, {"name": "--previous", "short": "-p", "description": "Previous container instance"}]},
+      {"name": "delete", "description": "Delete resources", "signature_arg": 0,
+       "args": [{"name": "resource", "kind": "enum", "enum": ["pods"], "canonical": {"po": "pods", "pod": "pods"}}, {"name": "name", "kind_from": {"pods": "pod"}}]}
+    ],
+    "templates": [
+      {"text": "kubectl logs {pod} -n {namespace}", "tags": ["diagnostic"]},
+      {"text": "kubectl logs --previous {pod} -n {namespace}", "tags": ["diagnostic"]},
+      {"text": "kubectl describe pod {pod} -n {namespace}", "tags": ["diagnostic"]},
+      {"text": "kubectl get pods -n {namespace}"},
+      {"text": "kubectl get events -n {namespace}"},
+      {"text": "kubectl delete pod {pod} -n {namespace}", "tags": ["destructive"]}
+    ]
+  },
+  "context_probes": [
+    {"kind": "context", "argv": ["kubectl", "config", "view", "--minify", "-o", "json"], "format": "json", "items": "contexts[]",
+     "fields": {"name": "name", "namespace": "context.namespace"}}
+  ],
+  "probes": [
+    {"kind": "pod", "scoped": true, "default_scope": "default", "argv": ["kubectl", "get", "pods", "-n", "{scope}", "-o", "json"], "format": "json", "items": "items[]",
+     "fields": {"name": "metadata.name", "scope": "metadata.namespace", "state": "status.containerStatuses[].state.waiting.reason", "terminated": "status.containerStatuses[].state.terminated.reason", "phase": "status.phase"}},
+    {"kind": "namespace", "argv": ["kubectl", "get", "namespaces", "-o", "json"], "format": "json", "items": "items[]", "fields": {"name": "metadata.name"}}
+  ],
+  "probe_errors": [{"class": "unreachable", "pattern": "(?i)unable to connect to the server|the connection to the server .* was refused"}],
+  "failure_rules": [
+    {"kind": "pod", "field": "state", "op": "in", "values": ["CrashLoopBackOff", "Error", "ImagePullBackOff", "ErrImagePull", "CreateContainerConfigError", "OOMKilled"]},
+    {"kind": "pod", "field": "terminated", "op": "in", "values": ["Error", "OOMKilled"]},
+    {"kind": "pod", "field": "phase", "op": "in", "values": ["Failed"]}
+  ],
+  "error_extractors": [{"signal": "not_found", "pattern": "(?i)Error from server \\(NotFound\\)", "boost": ["kubectl get pods -n {namespace}"]}],
+  "priors": {"schema_version": 1,
+    "unigrams": {"kubectl get pods": 80, "kubectl logs": 40, "kubectl describe pods": 30},
+    "transitions": {"kubectl get pods|ok": {"kubectl logs": 30, "kubectl describe pods": 20, "kubectl get events": 5}}}
+}

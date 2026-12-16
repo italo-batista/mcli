@@ -1,0 +1,3 @@
+{"kind":"Config","apiVersion":"v1","current-context":"dev",
+ "contexts":[{"name":"dev","context":{"cluster":"kind-dev","user":"kind-dev","namespace":"shop"}}],
+ "clusters":[{"name":"kind-dev","cluster":{"server":"https://127.0.0.1:6443"}}]}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "source": {
+    "generator": "training/mcli_training/export.py",
+    "inputs_sha256": "b43bf54e05dc876897bb92ab18c385ab55cd11c500228668db24f9d119e6fd8e",
+    "sessions": "18"
+  },
+  "transitions": {
+    "kubectl apply|ok": {
+      "kubectl get pods": 1.0,
+      "kubectl rollout status": 1.0
+    },
+    "kubectl config current-context|ok": {
+      "kubectl config set-context": 1.0
+    },
+    "kubectl config get-contexts|ok": {
+      "kubectl config use-context": 1.0
+    },
+    "kubectl config set-context|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl config use-context|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl delete pods|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl describe deployments|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl describe pods|ok": {
+      "kubectl get events": 3.0,
+      "kubectl logs": 4.0
+    },
+    "kubectl exec|ok": {
+      "kubectl get pods": 1.0,
+      "kubectl logs": 1.0
+    },
+    "kubectl get deployments|ok": {
+      "kubectl describe deployments": 1.0,
+      "kubectl scale": 1.0
+    },
+    "kubectl get events|ok": {
+      "kubectl logs": 1.0
+    },
+    "kubectl get namespaces|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl get nodes|ok": {
+      "kubectl top nodes": 1.0
+    },
+    "kubectl get pods|ok": {
+      "kubectl describe pods": 6.0,
+      "kubectl exec": 1.0,
+      "kubectl get pods": 1.0,
+      "kubectl logs": 7.0,
+      "kubectl port-forward": 1.0,
+      "kubectl rollout restart": 1.0,
+      "kubectl rollout status": 1.0
+    },
+    "kubectl get services|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl logs|ok": {
+      "kubectl delete pods": 1.0,
+      "kubectl describe pods": 1.0,
+      "kubectl exec": 1.0,
+      "kubectl get pods": 1.0,
+      "kubectl logs": 2.0,
+      "kubectl rollout undo": 1.0
+    },
+    "kubectl rollout restart|ok": {
+      "kubectl rollout status": 1.0
+    },
+    "kubectl rollout status|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl scale|ok": {
+      "kubectl get pods": 1.0
+    },
+    "kubectl top nodes|ok": {
+      "kubectl top pods": 1.0
+    },
+    "kubectl top pods|ok": {
+      "kubectl get pods": 1.0
+    }
+  },
+  "unigrams": {
+    "kubectl apply": 2.0,
+    "kubectl config current-context": 1.0,
+    "kubectl config get-contexts": 1.0,
+    "kubectl config set-context": 1.0,
+    "kubectl config use-context": 1.0,
+    "kubectl delete pods": 1.0,
+    "kubectl describe deployments": 1.0,
+    "kubectl describe pods": 7.0,
+    "kubectl exec": 2.0,
+    "kubectl get deployments": 2.0,
+    "kubectl get events": 3.0,
+    "kubectl get namespaces": 1.0,
+    "kubectl get nodes": 1.0,
+    "kubectl get pods": 22.0,
+    "kubectl get services": 1.0,
+    "kubectl logs": 15.0,
+    "kubectl port-forward": 1.0,
+    "kubectl rollout restart": 1.0,
+    "kubectl rollout status": 3.0,
+    "kubectl rollout undo": 1.0,
+    "kubectl scale": 1.0,
+    "kubectl top nodes": 1.0,
+    "kubectl top pods": 1.0
+  }
+}

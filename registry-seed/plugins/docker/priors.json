@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "source": {
+    "generator": "training/mcli_training/export.py",
+    "inputs_sha256": "29286c8bc41857205724a6562fb3189229342707c7b30ce6024917a29ee76b5f",
+    "sessions": "18"
+  },
+  "transitions": {
+    "docker build|ok": {
+      "docker images": 1.0,
+      "docker run": 1.0
+    },
+    "docker compose logs|ok": {
+      "docker compose down": 1.0
+    },
+    "docker compose ps|ok": {
+      "docker compose logs": 1.0,
+      "docker ps": 1.0
+    },
+    "docker compose up|ok": {
+      "docker compose ps": 2.0
+    },
+    "docker exec|ok": {
+      "docker logs": 1.0,
+      "docker ps": 2.0
+    },
+    "docker images|ok": {
+      "docker rmi": 1.0,
+      "docker run": 4.0
+    },
+    "docker inspect|ok": {
+      "docker restart": 1.0,
+      "docker start": 1.0
+    },
+    "docker logs|ok": {
+      "docker compose restart": 1.0,
+      "docker exec": 2.0,
+      "docker inspect": 3.0,
+      "docker logs": 2.0,
+      "docker ps": 1.0,
+      "docker restart": 1.0
+    },
+    "docker ps|ok": {
+      "docker exec": 1.0,
+      "docker images": 1.0,
+      "docker logs": 11.0,
+      "docker rm": 1.0,
+      "docker start": 1.0,
+      "docker stats": 2.0,
+      "docker stop": 1.0
+    },
+    "docker pull|ok": {
+      "docker images": 1.0
+    },
+    "docker restart|ok": {
+      "docker ps": 2.0
+    },
+    "docker rm|ok": {
+      "docker ps": 1.0
+    },
+    "docker run|ok": {
+      "docker ps": 5.0
+    },
+    "docker start|ok": {
+      "docker logs": 1.0,
+      "docker ps": 1.0
+    },
+    "docker stats|ok": {
+      "docker ps": 1.0,
+      "docker top": 1.0
+    },
+    "docker stop|ok": {
+      "docker ps": 1.0
+    },
+    "docker system df|ok": {
+      "docker system prune": 1.0
+    },
+    "docker system prune|ok": {
+      "docker system df": 1.0
+    },
+    "docker top|ok": {
+      "docker logs": 1.0
+    }
+  },
+  "unigrams": {
+    "docker build": 2.0,
+    "docker compose down": 1.0,
+    "docker compose logs": 1.0,
+    "docker compose ps": 2.0,
+    "docker compose restart": 1.0,
+    "docker compose up": 2.0,
+    "docker exec": 3.0,
+    "docker images": 5.0,
+    "docker inspect": 3.0,
+    "docker logs": 16.0,
+    "docker ps": 25.0,
+    "docker pull": 1.0,
+    "docker restart": 2.0,
+    "docker rm": 1.0,
+    "docker rmi": 1.0,
+    "docker run": 5.0,
+    "docker start": 2.0,
+    "docker stats": 2.0,
+    "docker stop": 1.0,
+    "docker system df": 2.0,
+    "docker system prune": 1.0,
+    "docker top": 1.0
+  }
+}

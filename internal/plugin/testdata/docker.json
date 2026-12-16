@@ -1,0 +1,53 @@
+{
+  "plugin_api_version": 1,
+  "name": "docker",
+  "version": "1.0.0",
+  "description": "Docker CLI assistance (test fixture)",
+  "binary": "docker",
+  "catalog": {
+    "commands": [
+      {"name": "ps", "description": "List containers", "flags": [{"name": "--all", "short": "-a", "description": "Show all containers"}]},
+      {"name": "images", "description": "List images"},
+      {"name": "logs", "description": "Fetch the logs of a container", "args": [{"name": "container", "kind": "container"}],
+       "flags": [{"name": "--follow", "short": "-f", "description": "Follow log output"}, {"name": "--tail", "takes_value": true, "description": "Number of lines"}]},
+      {"name": "start", "description": "Start containers", "args": [{"name": "container", "kind": "container", "repeatable": true}]},
+      {"name": "restart", "description": "Restart containers", "args": [{"name": "container", "kind": "container", "repeatable": true}]},
+      {"name": "inspect", "description": "Return low-level information", "args": [{"name": "container", "kind": "container"}]},
+      {"name": "stats", "description": "Display resource usage statistics"},
+      {"name": "exec", "description": "Execute a command in a running container", "args": [{"name": "container", "kind": "container"}, {"name": "command", "kind": "any", "repeatable": true}],
+       "flags": [{"name": "--interactive", "short": "-i", "description": "Keep STDIN open"}, {"name": "--tty", "short": "-t", "description": "Allocate a pseudo-TTY"}]},
+      {"name": "run", "description": "Create and run a new container", "args": [{"name": "image", "kind": "image"}],
+       "flags": [{"name": "--detach", "short": "-d", "description": "Run in background"}, {"name": "--publish", "short": "-p", "takes_value": true, "description": "Publish a port"}, {"name": "--env", "short": "-e", "takes_value": true, "description": "Set environment variables"}]}
+    ],
+    "templates": [
+      {"text": "docker logs {container}", "tags": ["diagnostic"]},
+      {"text": "docker logs -f {container}", "tags": ["interactive"]},
+      {"text": "docker inspect {container}", "tags": ["diagnostic"]},
+      {"text": "docker restart {container}"},
+      {"text": "docker exec -it {container} sh", "tags": ["interactive"]},
+      {"text": "docker stats"},
+      {"text": "docker ps -a"},
+      {"text": "docker ps"},
+      {"text": "docker images"},
+      {"text": "docker run -d {image}"}
+    ]
+  },
+  "probes": [
+    {"kind": "container", "argv": ["docker", "ps", "-a", "--format", "{{json .}}"], "format": "jsonl",
+     "fields": {"name": "Names", "state": "Status", "status": "State", "image": "Image"}},
+    {"kind": "image", "argv": ["docker", "images", "--format", "{{.Repository}}:{{.Tag}}"], "format": "lines",
+     "regex": "^(?P<name>[^<\\s]+:[^<\\s]+)$"}
+  ],
+  "probe_errors": [{"class": "unreachable", "pattern": "(?i)cannot connect to the docker daemon|is the docker daemon running"}],
+  "failure_rules": [
+    {"kind": "container", "field": "state", "op": "matches", "pattern": "^Exited \\([1-9][0-9]*\\)"},
+    {"kind": "container", "field": "status", "op": "in", "values": ["dead", "restarting"]}
+  ],
+  "error_extractors": [
+    {"signal": "no_such_container", "pattern": "(?i)no such container", "boost": ["docker ps -a"]},
+    {"signal": "daemon_down", "pattern": "(?i)cannot connect to the docker daemon"}
+  ],
+  "priors": {"schema_version": 1,
+    "unigrams": {"docker ps": 50, "docker logs": 30, "docker images": 20, "docker stats": 5},
+    "transitions": {"docker ps|ok": {"docker logs": 20, "docker exec": 10, "docker stats": 2}, "docker images|ok": {"docker run": 10}}}
+}

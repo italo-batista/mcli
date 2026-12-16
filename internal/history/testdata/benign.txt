@@ -1,0 +1,12 @@
+docker ps -a
+docker logs -f api
+docker run -p 8080:80 nginx
+docker exec -it api sh
+kubectl get pods -n shop
+kubectl logs api-7f9c -n shop
+kubectl describe pod web-1 -n default
+kubectl port-forward svc/web 8080:80
+kubectl get pods -o json
+docker images --format json
+ls -la /tmp
+git status

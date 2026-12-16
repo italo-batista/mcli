@@ -1,0 +1,18 @@
+[
+  {"plugin": "kubectl", "line": "kubectl get pods", "signature": "kubectl get pods"},
+  {"plugin": "kubectl", "line": "kubectl get po -n shop", "signature": "kubectl get pods"},
+  {"plugin": "kubectl", "line": "kubectl -n shop get pod web-1 -o json", "signature": "kubectl get pods"},
+  {"plugin": "kubectl", "line": "kubectl describe deploy web", "signature": "kubectl describe deployments"},
+  {"plugin": "kubectl", "line": "kubectl logs --previous api-1 -n shop", "signature": "kubectl logs"},
+  {"plugin": "kubectl", "line": "kubectl exec -it api-1 -- sh", "signature": "kubectl exec"},
+  {"plugin": "kubectl", "line": "kubectl config use-context prod", "signature": "kubectl config use-context"},
+  {"plugin": "kubectl", "line": "kubectl rollout status deployment/web", "signature": "kubectl rollout status"},
+  {"plugin": "kubectl", "line": "kubectl get events --sort-by=.lastTimestamp", "signature": "kubectl get events"},
+  {"plugin": "docker", "line": "docker ps -a", "signature": "docker ps"},
+  {"plugin": "docker", "line": "docker logs --tail 100 api", "signature": "docker logs"},
+  {"plugin": "docker", "line": "docker run -d -p 8080:80 nginx", "signature": "docker run"},
+  {"plugin": "docker", "line": "docker exec -it api sh", "signature": "docker exec"},
+  {"plugin": "docker", "line": "docker compose up -d --build", "signature": "docker compose up"},
+  {"plugin": "docker", "line": "docker system prune", "signature": "docker system prune"},
+  {"plugin": "docker", "line": "docker --context prod ps", "signature": "docker ps"}
+]

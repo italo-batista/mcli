@@ -1,0 +1,29 @@
+name: registry
+
+# Publishes the official plugin packages (registry-seed/) to the `registry` GitHub
+# release, which hosts index.json and the package files referenced by it.
+on:
+  push:
+    branches: [main]
+    paths: ["registry-seed/**", "tools/registry-build/**", "internal/registry/publish.go"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: build registry
+        run: go run ./tools/registry-build -in registry-seed/plugins -out registry-seed/dist
+      - name: upload to the `registry` release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view registry >/dev/null 2>&1 || gh release create registry --title "Plugin registry" --notes "Official mcli plugin packages (index.json + packages)." --latest=false
+          gh release upload registry registry-seed/dist/* --clobber

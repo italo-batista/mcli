@@ -1,0 +1,5 @@
+postgres:16
+shop/api:1.4
+shop/worker:1.4
+<none>:<none>
+nginx:latest

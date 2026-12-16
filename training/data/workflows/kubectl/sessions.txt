@@ -1,0 +1,89 @@
+# source: kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod
+kubectl get pods
+kubectl describe pod api-1
+kubectl logs api-1
+kubectl logs --previous api-1
+
+kubectl get pods -n shop
+kubectl logs api-1 -n shop
+kubectl describe pod api-1 -n shop
+kubectl get events -n shop --sort-by=.lastTimestamp
+
+kubectl config get-contexts
+kubectl config use-context prod
+kubectl get pods
+kubectl logs web-1
+
+kubectl get namespaces
+kubectl get pods -n shop
+kubectl describe pod worker-2 -n shop
+kubectl get events -n shop --sort-by=.lastTimestamp
+
+kubectl apply -f deploy.yaml
+kubectl rollout status deployment/web
+kubectl get pods
+kubectl logs web-1
+
+kubectl get deployments
+kubectl describe deployment web
+kubectl get pods
+kubectl rollout restart deployment/web
+kubectl rollout status deployment/web
+
+kubectl get pods
+kubectl logs -f api-1
+kubectl get pods
+
+kubectl get pods
+kubectl exec -it api-1 -- sh
+kubectl logs api-1
+
+kubectl get pods -A
+kubectl get pods -n kube-system
+kubectl describe pod coredns-1 -n kube-system
+kubectl logs coredns-1 -n kube-system
+
+kubectl get pods
+kubectl describe pod api-1
+kubectl logs --previous api-1
+kubectl delete pod api-1
+kubectl get pods
+
+kubectl get nodes
+kubectl top nodes
+kubectl top pods
+kubectl get pods
+
+kubectl get services
+kubectl get pods
+kubectl port-forward web-1 8080:80
+
+kubectl config current-context
+kubectl config set-context --current --namespace=shop
+kubectl get pods
+kubectl logs api-1
+
+kubectl get pods
+kubectl describe pod api-1
+kubectl get events --sort-by=.lastTimestamp
+kubectl logs api-1
+
+kubectl apply -f deploy.yaml
+kubectl get pods
+kubectl describe pod api-2
+kubectl logs api-2
+kubectl rollout undo deployment/api
+
+kubectl get deployments -n shop
+kubectl scale deployment web --replicas=3 -n shop
+kubectl get pods -n shop
+kubectl rollout status deployment/web -n shop
+
+kubectl get pods
+kubectl logs web-1
+kubectl exec -it web-1 -- sh
+kubectl get pods
+
+kubectl get pods -n shop
+kubectl logs api-1 -n shop
+kubectl logs -f api-1 -n shop

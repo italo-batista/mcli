@@ -1,0 +1,39 @@
+# Homebrew formula template for mcli.
+# GoReleaser generates the published formula from the `brews` section of
+# .goreleaser.yaml; this template documents its shape and can be filled by hand
+# (replace {{VERSION}} and the {{SHA256_*}} values from checksums.txt) for a manual
+# release to italo-batista/homebrew-tap.
+class Mcli < Formula
+  desc "Interactive assistant for docker and kubectl with contextual autocomplete — no LLM, fully local"
+  homepage "https://github.com/italo-batista/mcli"
+  version "{{VERSION}}"
+  license "GPL-3.0-only"
+
+  on_macos do
+    if Hardware::CPU.arm?
+      url "https://github.com/italo-batista/mcli/releases/download/v{{VERSION}}/mcli_{{VERSION}}_darwin_arm64.tar.gz"
+      sha256 "{{SHA256_DARWIN_ARM64}}"
+    else
+      url "https://github.com/italo-batista/mcli/releases/download/v{{VERSION}}/mcli_{{VERSION}}_darwin_amd64.tar.gz"
+      sha256 "{{SHA256_DARWIN_AMD64}}"
+    end
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/italo-batista/mcli/releases/download/v{{VERSION}}/mcli_{{VERSION}}_linux_arm64.tar.gz"
+      sha256 "{{SHA256_LINUX_ARM64}}"
+    else
+      url "https://github.com/italo-batista/mcli/releases/download/v{{VERSION}}/mcli_{{VERSION}}_linux_amd64.tar.gz"
+      sha256 "{{SHA256_LINUX_AMD64}}"
+    end
+  end
+
+  def install
+    bin.install "mcli"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/mcli version")
+  end
+end

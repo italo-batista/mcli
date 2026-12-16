@@ -1,0 +1,98 @@
+# source: docs.docker.com/get-started (run, list, logs, stop)
+docker ps
+docker logs api
+docker logs -f api
+docker ps
+
+docker images
+docker run -d -p 8080:80 nginx
+docker ps
+docker logs web
+
+docker ps -a
+docker logs worker
+docker inspect worker
+docker start worker
+docker ps
+
+docker ps
+docker exec -it api sh
+docker logs api
+docker restart api
+docker ps
+
+docker build -t shop/api:1.5 .
+docker images
+docker run -d shop/api:1.5
+docker ps
+docker logs api
+
+docker pull postgres:16
+docker images
+docker run -d postgres:16
+docker ps
+docker logs db
+
+docker ps
+docker stats --no-stream
+docker top api
+docker logs --tail 100 api
+
+docker ps -a
+docker rm oneshot
+docker ps -a
+docker images
+docker rmi alpine
+
+docker system df
+docker system prune
+docker system df
+
+docker compose up -d
+docker compose ps
+docker compose logs -f
+docker compose down
+
+docker compose up -d --build
+docker compose ps
+docker ps
+docker logs api
+docker compose restart
+
+docker ps
+docker logs api
+docker logs --tail 100 api
+docker exec -it api sh
+docker ps
+
+docker ps -a
+docker logs proxy
+docker inspect proxy
+docker restart proxy
+docker ps
+
+docker images
+docker run -it --rm alpine sh
+docker ps -a
+
+docker ps
+docker stop api
+docker ps -a
+docker start api
+docker logs api
+
+docker build -t shop/worker:2.0 .
+docker run -d shop/worker:2.0
+docker ps -a
+docker logs worker
+docker inspect worker
+
+docker ps
+docker logs db
+docker exec -it db sh
+docker ps
+
+docker ps
+docker stats
+docker ps
+docker logs api
