@@ -219,6 +219,8 @@ cache.ttl`, and verify `10s`.
   binary is found on the PATH (re-checked at session start and before each discovery refresh).
 - Docker daemon stopped or Kubernetes cluster/context unreachable: suggestions fall back to the
   catalog and history; a non-blocking notice explains why entity names are missing.
+- Docker daemon or cluster becomes reachable again mid-session: the next successful refresh
+  restores entity suggestions and clears the notice automatically, with no user action.
 - Entity discovery is slower than the allowed timeout: the attempt is abandoned and stale cached
   values (if any) are used and marked as possibly outdated.
 - No internet during `init`/`add plugin`/`update plugins`: the operation fails with an actionable
@@ -290,7 +292,8 @@ cache.ttl`, and verify `10s`.
 - **FR-014**: Interactive and long-running target commands MUST receive full terminal control
   (the session suspends its editor), signals such as Ctrl-C MUST be delivered only to the child
   process, and the session MUST restore the terminal state after they end, then record the command
-  for learning and show next-command suggestions.
+  for learning and show next-command suggestions. Window resizes and Ctrl-\ MUST be forwarded to
+  the child; Ctrl-Z (job control) is not supported in v1 and MUST NOT suspend the session.
 - **FR-015**: The session MUST provide built-ins `exit` (also Ctrl-D on an empty line), `cd`
   (changes the session working directory used by subsequent commands), `clear`, and `help`
   (lists session controls and key bindings).
@@ -398,6 +401,9 @@ cache.ttl`, and verify `10s`.
 - The remote registry is a static, publicly readable index plus downloadable packages (e.g. hosted
   as release assets); it requires no authentication in v1, and the default URL points to the
   project's official registry.
+- External dependencies: the default registry URL requires a published GitHub release tagged
+  `registry` (index + packages), and `brew install` requires the `italo-batista/homebrew-tap`
+  repository; until they exist, users point `registry.url` to a local `file://` index.
 - v1 ships official plugins for `docker` and `kubectl` only; third-party plugin authoring is
   documented but not curated.
 - Prior knowledge is produced offline from public command data and bundled in each plugin package;

@@ -113,7 +113,7 @@ plugin_api_version, url, sha256, size}}`.
 | `registry.url` | URL | official index URL | https, or http://localhost, or file:// |
 | `cache.ttl` | duration | `5s` | 1s ≤ v ≤ 10m |
 | `probe.timeout` | duration | `1500ms` | 100ms ≤ v ≤ 30s |
-| `suggestions.max` | int | 5 | 1–9 |
+| `suggestions.max` | int | 5 | 1–5 (matches Alt+1..5) |
 | `history.enabled` | bool | true | |
 
 `schema_version: 1` at top. Unknown keys preserved on read, rejected on `config set`.

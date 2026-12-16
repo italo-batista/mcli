@@ -62,7 +62,7 @@ required by every story (user increment 1).
 
 ### Configuration (persistent)
 
-- [ ] T010 [P] Write table-driven tests for config defaults, load/save round-trip, per-key validation and rejection keeping previous value, unknown-key rejection on set, preservation of unknown keys on load, in `internal/config/config_test.go`
+- [ ] T010 [P] Write table-driven tests for config defaults, load/save round-trip, per-key validation and rejection keeping previous value, unknown-key rejection on set, preservation of unknown keys on load, corrupted YAML → actionable error naming the file, in `internal/config/config_test.go`
 - [ ] T011 Implement `internal/config/config.go` with key registry for data-model.md Config.recommender.model, Config.registry.url, Config.cache.ttl, Config.probe.timeout, Config.suggestions.max, Config.history.enabled (defaults/limits as defined there), YAML via go.yaml.in/yaml/v3, `schema_version: 1`, atomic save; model validator injected as a func to avoid importing recommender
 
 ### Sanitized history storage
@@ -111,12 +111,12 @@ with exit 4 and no partial state.
 ### Tests for User Story 1
 
 - [ ] T030 [P] [US1] Write registry client tests with `httptest.Server`: index fetch, relative URL resolution, HTTPS enforcement (allow localhost/file), size cap, timeout, version selection by plugin_api_version major + highest semver, index cache write/read-stale in `internal/registry/client_test.go`
-- [ ] T031 [P] [US1] Write installer tests: checksum mismatch → exit-4 error and previous state intact; index/package name-version-api mismatch rejected; crash simulation between temp write and rename leaves old package; concurrent installs serialized by lock; `installed.json` round-trip in `internal/registry/install_test.go`
+- [ ] T031 [P] [US1] Write installer tests: checksum mismatch → exit-4 error and previous state intact; index/package name-version-api mismatch rejected; telemetry failure counter incremented; crash simulation between temp write and rename leaves old package; concurrent installs serialized by lock; `installed.json` round-trip in `internal/registry/install_test.go`
 
 ### Implementation for User Story 1
 
-- [ ] T032 [US1] Implement RegistryIndex types + strict decode/validate (data-model.md RegistryIndex) and HTTP/file fetcher with 10 s timeout, 5 MiB cap, cache to `cache/index.json` in `internal/registry/client.go`
-- [ ] T033 [US1] Implement verify + atomic install/remove + installed state (data-model.md InstalledPlugin.source, InstalledPlugin.active, InstalledPlugin.sha256) in `internal/registry/install.go`
+- [ ] T032 [US1] Implement RegistryIndex types + strict decode/validate (data-model.md RegistryIndex) and HTTP/file fetcher with 10 s timeout, 5 MiB cap, cache to `cache/index.json`, recording telemetry counters/latency/failures (component=registry, operation=fetch_index|fetch_package) in `internal/registry/client.go`
+- [ ] T033 [US1] Implement verify + atomic install/remove + installed state (data-model.md InstalledPlugin.source, InstalledPlugin.active, InstalledPlugin.sha256), recording telemetry for install/verify outcomes (status=ok|checksum_mismatch|incompatible|io_error) in `internal/registry/install.go`
 - [ ] T034 [US1] Implement plugin loader that reads installed active packages from data dir and returns []core.CLIPlugin, reporting corrupted packages as actionable errors without crashing, in `internal/registry/loader.go` with tests in `internal/registry/loader_test.go`
 - [ ] T035 [P] [US1] Author docker seed plugin `registry-seed/plugins/docker/plugin.json` (catalog: ps, images, logs, exec, run, stop, start, restart, rm, rmi, inspect, stats, pull, build, compose subset, network/volume ls; templates with diagnostic tags; probes per contracts/plugin-package.md docker example; error extractors: "No such container", "Cannot connect to the Docker daemon")
 - [ ] T036 [P] [US1] Author kubectl seed plugin `registry-seed/plugins/kubectl/plugin.json` (catalog: get/describe/logs/exec/apply/delete/rollout/port-forward/config/top/scale/events with resource enums and -n/-o/-f/-A flags; templates; probes for pods, namespaces, deployments, context; failure rules; error extractors NotFound/Forbidden/connection refused)
@@ -152,18 +152,18 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [ ] T048 [P] [US2] Write strategy registry tests (Register/New/Names; unknown name error lists `default`) in `internal/recommender/registry_test.go`
 - [ ] T049 [US2] Implement strategy registry in `internal/recommender/registry.go`
 - [ ] T050 [P] [US2] Write `default` model Next tests: cold start from priors; failing pod → diagnostic template top-1 with real pod and namespace (SC-004); multiple failing entities ordered failing-first then recency; error signal boosts corrective template; only active plugins' templates; slot filling skips templates with unavailable entities; limit honored in `internal/recommender/defaultmodel/next_test.go`
-- [ ] T051 [US2] Implement transition scoring (smoothed `α·prior + β·user`, exit-class context, unigram backoff), failure and signal boosts, slot filling, reasons in `internal/recommender/defaultmodel/model.go` and `internal/recommender/defaultmodel/next.go`; register as `default`
+- [ ] T051 [US2] Implement transition scoring (smoothed `α·prior + β·user`, exit-class context, unigram backoff), failure and signal boosts, slot filling, reasons, telemetry (component=recommender, operation=next, latency) in `internal/recommender/defaultmodel/model.go` and `internal/recommender/defaultmodel/next.go`; register as `default`
 
 ### 4c. Session (execution + post-command suggestions)
 
 - [ ] T052 [P] [US2] Write routing tests (active plugin binary w/o shell operators → plugin argv path; operators or unknown tool → `$SHELL -c`; built-ins exit/quit/cd/clear/help) in `internal/shell/route_test.go`
 - [ ] T053 [US2] Implement router + built-ins (cd updates session WorkDir) in `internal/shell/route.go`
-- [ ] T054 [US2] Implement PTY exec command for bubbletea (`tea.ExecCommand`): creack/pty, raw stdin via cancelreader, SIGWINCH forwarding, output tee to stdout + 64 KiB ring buffer, exit code capture, child in its own session so Ctrl-C reaches it only, in `internal/exec/pty.go`
+- [ ] T054 [US2] Implement PTY exec command for bubbletea (`tea.ExecCommand`): creack/pty, raw stdin via cancelreader, SIGWINCH and Ctrl-\ forwarding, Ctrl-Z not suspending the session, output tee to stdout + 64 KiB ring buffer, exit code capture, child in its own session so Ctrl-C reaches it only, in `internal/exec/pty.go`
 - [ ] T055 [P] [US2] Write PTY integration tests using fakecli (`interactive` scenario reads stdin and echoes; streaming scenario killed by SIGINT; exit code propagation; tail capture bounded; no goroutine leak/keystroke theft after exit) in `internal/exec/pty_test.go`
 - [ ] T056 [US2] Implement session state (SessionView impl: WorkDir, Last, ActivePlugins, ActiveScope from context probes, Entities) in `internal/shell/session.go`
-- [ ] T057 [US2] Implement bubbletea model: prompt, line editor, Enter executes via router, post-command numbered suggestion panel (suggestions.max), Alt+1..5 fill, Ctrl-C clears line, Ctrl-D exits on empty, Ctrl-L, non-blocking notices, history ↑/↓ in `internal/shell/model.go` and `internal/shell/view.go`
+- [ ] T057 [US2] Implement bubbletea model: prompt, line editor, Enter executes via router, post-command numbered suggestion panel (suggestions.max), Alt+1..5 fill, Ctrl-C clears line, Ctrl-D exits on empty, Ctrl-L, non-blocking notices cleared automatically after a successful refresh, non-zero exit code shown after output, history ↑/↓ in `internal/shell/model.go` and `internal/shell/view.go`
 - [ ] T058 [P] [US2] Write bubbletea model tests driving key messages: suggestion fill never executes; Enter executes exactly the line; Ctrl-C never exits; notices render; only active plugin suggestions in `internal/shell/model_test.go`
-- [ ] T059 [US2] Wire root command (no args) and `mcli shell` to start the session (TTY required else exit 2; no plugins → hint + passthrough-only), loading config, plugins, entities, recommender, telemetry, in `internal/cli/root.go` and `internal/cli/shell.go`
+- [ ] T059 [US2] Wire root command (no args) and `mcli shell` to start the session (TTY required else exit 2; no plugins → hint + passthrough-only), loading config, plugins, entities, recommender, telemetry, with global flags `--debug` and `--home`, in `internal/cli/root.go` and `internal/cli/shell.go`
 - [ ] T060 [US2] Write end-to-end session test with fakecli `crashloop` scenario and kubectl plugin: run `kubectl get pods`, assert top suggestion `kubectl logs <pod> -n shop` or describe within 300 ms (SC-003/SC-004) in `internal/shell/e2e_test.go`
 
 **Checkpoint**: US1 + US2 = usable MVP.
@@ -179,7 +179,7 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [ ] T061 [P] [US3] Write BM25 index tests (tokenization of templates/descriptions, ranking, empty query) in `internal/recommender/defaultmodel/bm25_test.go`
 - [ ] T062 [US3] Implement BM25 index built at strategy init from active catalogs in `internal/recommender/defaultmodel/bm25.go`
 - [ ] T063 [P] [US3] Write Complete tests: `kubectl ge` → get; `kubectl logs w` → web-1, worker-2 from cache; `docker run --` → flags with descriptions; `-n` value → namespaces; daemon down → catalog completions + no block; p95 compute < 5 ms benchmark (`BenchmarkComplete`) in `internal/recommender/defaultmodel/complete_test.go`
-- [ ] T064 [US3] Implement Complete (prefix hard filter + BM25 + transition prior + entity recency; Replace ranges) in `internal/recommender/defaultmodel/complete.go`
+- [ ] T064 [US3] Implement Complete (prefix hard filter + BM25 + transition prior + entity recency; Replace ranges; telemetry operation=complete latency) in `internal/recommender/defaultmodel/complete.go`
 - [ ] T065 [US3] Implement ghost text (→/End/Tab accept), dropdown (Tab/Shift-Tab cycle, ↑/↓ navigate, Esc close), 30 ms debounce, in `internal/shell/completion.go` and integrate in `internal/shell/model.go`
 - [ ] T066 [P] [US3] Write model tests for ghost-text acceptance, dropdown navigation, ↑/↓ falling back to history when dropdown closed, and accept-only-fills invariant in `internal/shell/completion_test.go`
 
@@ -236,6 +236,7 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [ ] T082 [P] Add GitHub Actions `.github/workflows/ci.yml` (gofmt check, golangci-lint, go vet, `go test -race ./...`, govulncheck, cross-build matrix, `goreleaser check`, registry-build validation, ruff + pytest in training/), `.github/workflows/release.yml` (tag → GoReleaser), `.github/workflows/registry.yml` (build + upload registry-seed/dist to `registry` release)
 - [ ] T083 [P] Add `.github/pull_request_template.md` with sections required by Constitution XI (what, why, architectural impact, tests, bug-hunt findings)
 - [ ] T084 [P] Write `README.md` (install via brew, build from source, quickstart, commands, key bindings, privacy statement, troubleshooting) and `docs/architecture/v0.1.0.md` (components, data flows, Mermaid diagrams, local observability)
+- [ ] T085a [P] Document external release dependencies (create GitHub release `registry`, create `italo-batista/homebrew-tap`, set `HOMEBREW_TAP_GITHUB_TOKEN`) and the `file://` registry fallback in `docs/releasing.md`
 - [ ] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`
 - [ ] T086 Run quickstart.md scenarios 1–9 manually/automatically with fakecli and fix discrepancies
 - [ ] T087 Bug-hunting pass (Constitution X): edge inputs (empty line, unicode, very long lines, unmatched quotes), `go test -race -count=3`, timeouts/cancellation, dependency failure modes, terminal restoration; record findings in `specs/001-cli-assistant-v1/bug-hunt.md` and add regression tests
