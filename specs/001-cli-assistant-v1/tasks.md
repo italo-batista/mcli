@@ -144,27 +144,27 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 ### 4a. Entity discovery engine
 
-- [ ] T046 [P] [US2] Write entity manager tests: Get never blocks (slow probe scenario), returns stale + triggers single refresh (singleflight), TTL expiry, timeout → ProbeError timeout, binary missing → disabled until found on PATH, error classification for daemon down, 500-entity cap, refresh-after-command, race detector in `internal/entities/manager_test.go`
-- [ ] T047 [US2] Implement `internal/entities/manager.go` (cache keyed by plugin/kind/scope, state machine per data-model.md Entity lifecycle, async refresh with `context.WithTimeout(probe.timeout)`, notices channel for UI, telemetry counters per probe)
+- [X] T046 [P] [US2] Write entity manager tests: Get never blocks (slow probe scenario), returns stale + triggers single refresh (singleflight), TTL expiry, timeout → ProbeError timeout, binary missing → disabled until found on PATH, error classification for daemon down, 500-entity cap, refresh-after-command, race detector in `internal/entities/manager_test.go`
+- [X] T047 [US2] Implement `internal/entities/manager.go` (cache keyed by plugin/kind/scope, state machine per data-model.md Entity lifecycle, async refresh with `context.WithTimeout(probe.timeout)`, notices channel for UI, telemetry counters per probe)
 
 ### 4b. Recommender `default` — next-command ranking
 
-- [ ] T048 [P] [US2] Write strategy registry tests (Register/New/Names; unknown name error lists `default`) in `internal/recommender/registry_test.go`
-- [ ] T049 [US2] Implement strategy registry in `internal/recommender/registry.go`
-- [ ] T050 [P] [US2] Write `default` model Next tests: cold start from priors; failing pod → diagnostic template top-1 with real pod and namespace (SC-004); multiple failing entities ordered failing-first then recency; error signal boosts corrective template; only active plugins' templates; slot filling skips templates with unavailable entities; limit honored in `internal/recommender/defaultmodel/next_test.go`
-- [ ] T051 [US2] Implement transition scoring (smoothed `α·prior + β·user`, exit-class context, unigram backoff), failure and signal boosts, slot filling, reasons, telemetry (component=recommender, operation=next, latency) in `internal/recommender/defaultmodel/model.go` and `internal/recommender/defaultmodel/next.go`; register as `default`
+- [X] T048 [P] [US2] Write strategy registry tests (Register/New/Names; unknown name error lists `default`) in `internal/recommender/registry_test.go`
+- [X] T049 [US2] Implement strategy registry in `internal/recommender/registry.go`
+- [X] T050 [P] [US2] Write `default` model Next tests: cold start from priors; failing pod → diagnostic template top-1 with real pod and namespace (SC-004); multiple failing entities ordered failing-first then recency; error signal boosts corrective template; only active plugins' templates; slot filling skips templates with unavailable entities; limit honored in `internal/recommender/defaultmodel/next_test.go`
+- [X] T051 [US2] Implement transition scoring (smoothed `α·prior + β·user`, exit-class context, unigram backoff), failure and signal boosts, slot filling, reasons, telemetry (component=recommender, operation=next, latency) in `internal/recommender/defaultmodel/model.go` and `internal/recommender/defaultmodel/next.go`; register as `default`
 
 ### 4c. Session (execution + post-command suggestions)
 
-- [ ] T052 [P] [US2] Write routing tests (active plugin binary w/o shell operators → plugin argv path; operators or unknown tool → `$SHELL -c`; built-ins exit/quit/cd/clear/help) in `internal/shell/route_test.go`
-- [ ] T053 [US2] Implement router + built-ins (cd updates session WorkDir) in `internal/shell/route.go`
-- [ ] T054 [US2] Implement PTY exec command for bubbletea (`tea.ExecCommand`): creack/pty, raw stdin via cancelreader, SIGWINCH and Ctrl-\ forwarding, Ctrl-Z not suspending the session, output tee to stdout + 64 KiB ring buffer, exit code capture, child in its own session so Ctrl-C reaches it only, in `internal/exec/pty.go`
-- [ ] T055 [P] [US2] Write PTY integration tests using fakecli (`interactive` scenario reads stdin and echoes; streaming scenario killed by SIGINT; exit code propagation; tail capture bounded; no goroutine leak/keystroke theft after exit) in `internal/exec/pty_test.go`
-- [ ] T056 [US2] Implement session state (SessionView impl: WorkDir, Last, ActivePlugins, ActiveScope from context probes, Entities) in `internal/shell/session.go`
-- [ ] T057 [US2] Implement bubbletea model: prompt, line editor, Enter executes via router, post-command numbered suggestion panel (suggestions.max), Alt+1..5 fill, Ctrl-C clears line, Ctrl-D exits on empty, Ctrl-L, non-blocking notices cleared automatically after a successful refresh, non-zero exit code shown after output, history ↑/↓ in `internal/shell/model.go` and `internal/shell/view.go`
-- [ ] T058 [P] [US2] Write bubbletea model tests driving key messages: suggestion fill never executes; Enter executes exactly the line; Ctrl-C never exits; notices render; only active plugin suggestions in `internal/shell/model_test.go`
-- [ ] T059 [US2] Wire root command (no args) and `mcli shell` to start the session (TTY required else exit 2; no plugins → hint + passthrough-only), loading config, plugins, entities, recommender, telemetry, with global flags `--debug` and `--home`, in `internal/cli/root.go` and `internal/cli/shell.go`
-- [ ] T060 [US2] Write end-to-end session test with fakecli `crashloop` scenario and kubectl plugin: run `kubectl get pods`, assert top suggestion `kubectl logs <pod> -n shop` or describe within 300 ms (SC-003/SC-004) in `internal/shell/e2e_test.go`
+- [X] T052 [P] [US2] Write routing tests (active plugin binary w/o shell operators → plugin argv path; operators or unknown tool → `$SHELL -c`; built-ins exit/quit/cd/clear/help) in `internal/shell/route_test.go`
+- [X] T053 [US2] Implement router + built-ins (cd updates session WorkDir) in `internal/shell/route.go`
+- [X] T054 [US2] Implement PTY exec command for bubbletea (`tea.ExecCommand`): creack/pty, raw stdin via cancelreader, SIGWINCH and Ctrl-\ forwarding, Ctrl-Z not suspending the session, output tee to stdout + 64 KiB ring buffer, exit code capture, child in its own session so Ctrl-C reaches it only, in `internal/exec/pty.go`
+- [X] T055 [P] [US2] Write PTY integration tests using fakecli (`interactive` scenario reads stdin and echoes; streaming scenario killed by SIGINT; exit code propagation; tail capture bounded; no goroutine leak/keystroke theft after exit) in `internal/exec/pty_test.go`
+- [X] T056 [US2] Implement session state (SessionView impl: WorkDir, Last, ActivePlugins, ActiveScope from context probes, Entities) in `internal/shell/session.go`
+- [X] T057 [US2] Implement bubbletea model: prompt, line editor, Enter executes via router, post-command numbered suggestion panel (suggestions.max), Alt+1..5 fill, Ctrl-C clears line, Ctrl-D exits on empty, Ctrl-L, non-blocking notices cleared automatically after a successful refresh, non-zero exit code shown after output, history ↑/↓ in `internal/shell/model.go` and `internal/shell/view.go`
+- [X] T058 [P] [US2] Write bubbletea model tests driving key messages: suggestion fill never executes; Enter executes exactly the line; Ctrl-C never exits; notices render; only active plugin suggestions in `internal/shell/model_test.go`
+- [X] T059 [US2] Wire root command (no args) and `mcli shell` to start the session (TTY required else exit 2; no plugins → hint + passthrough-only), loading config, plugins, entities, recommender, telemetry, with global flags `--debug` and `--home`, in `internal/cli/root.go` and `internal/cli/shell.go`
+- [X] T060 [US2] Write end-to-end session test with fakecli `crashloop` scenario and kubectl plugin: run `kubectl get pods`, assert top suggestion `kubectl logs <pod> -n shop` or describe within 300 ms (SC-003/SC-004) in `internal/shell/e2e_test.go`
 
 **Checkpoint**: US1 + US2 = usable MVP.
 

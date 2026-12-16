@@ -19,6 +19,7 @@ import (
 	mexec "github.com/italo-batista/mcli/internal/exec"
 	"github.com/italo-batista/mcli/internal/paths"
 	"github.com/italo-batista/mcli/internal/recommender"
+	_ "github.com/italo-batista/mcli/internal/recommender/defaultmodel" // registers "default"
 	"github.com/italo-batista/mcli/internal/registry"
 	"github.com/italo-batista/mcli/internal/telemetry"
 )
