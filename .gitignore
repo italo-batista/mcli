@@ -32,3 +32,21 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# mcli build outputs
+/bin/
+/dist/
+/registry-seed/dist/
+coverage/
+
+# training
+training/.venv/
+training/.pytest_cache/
+training/.ruff_cache/
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+*.swp
+*.tmp

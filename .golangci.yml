@@ -1,0 +1,27 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - revive
+    - misspell
+    - gosec
+  settings:
+    revive:
+      rules:
+        - name: exported
+    gosec:
+      excludes:
+        - G204 # subprocess launched with variable: target CLIs are executed by design (argv, no shell)
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [gosec, errcheck]
+formatters:
+  enable:
+    - gofmt
+    - goimports

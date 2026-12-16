@@ -35,10 +35,10 @@ Single Go module at repo root (`cmd/`, `internal/`, `tools/`), plus `registry-se
 
 **Purpose**: Project initialization and tooling
 
-- [ ] T001 Initialize Go module `github.com/italo-batista/mcli` with `go 1.27` + `toolchain` directive in go.mod and create directories from plan.md §Project Structure (cmd/mcli, internal/*, tools/registry-build, registry-seed, training, packaging/homebrew, docs/architecture)
-- [ ] T002 [P] Add `.golangci.yml` (gofmt, goimports, govet, staticcheck, errcheck, revive exported-comment rule) and `Makefile` targets `build`, `test`, `lint`, `fmt`, `registry`, `cover` in repo root
-- [ ] T003 [P] Create `VERSION` (0.1.0), `CHANGELOG.md` (Keep a Changelog, Unreleased section) and update `.gitignore` (bin/, dist/, registry-seed/dist/, training/.venv/, coverage files)
-- [ ] T004 [P] Create `cmd/mcli/main.go` with ldflags-injected `version`, `commit`, `date` variables calling `cli.Execute()` from `internal/cli/root.go` (stub root command)
+- [X] T001 Initialize Go module `github.com/italo-batista/mcli` with `go 1.27` + `toolchain` directive in go.mod and create directories from plan.md §Project Structure (cmd/mcli, internal/*, tools/registry-build, registry-seed, training, packaging/homebrew, docs/architecture)
+- [X] T002 [P] Add `.golangci.yml` (gofmt, goimports, govet, staticcheck, errcheck, revive exported-comment rule) and `Makefile` targets `build`, `test`, `lint`, `fmt`, `registry`, `cover` in repo root
+- [X] T003 [P] Create `VERSION` (0.1.0), `CHANGELOG.md` (Keep a Changelog, Unreleased section) and update `.gitignore` (bin/, dist/, registry-seed/dist/, training/.venv/, coverage files)
+- [X] T004 [P] Create `cmd/mcli/main.go` with ldflags-injected `version`, `commit`, `date` variables calling `cli.Execute()` from `internal/cli/root.go` (stub root command)
 
 ---
 
