@@ -54,6 +54,9 @@ func (p *Profile) add(ev core.CommandEvent, at time.Time) {
 	}
 	p.UpdatedAt = at
 	p.cache = nil
+	if len(p.EntityRecency) > MaxRecency+MaxRecency/10 { // amortized cap in long sessions
+		p.capRecency()
+	}
 }
 
 // merge adds the counts of o into p; recency takes the max.

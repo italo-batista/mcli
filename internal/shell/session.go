@@ -186,12 +186,7 @@ func (s *Session) Finish(ctx context.Context, r Route, exitCode int, dur time.Du
 	if r.Kind == RoutePlugin && r.Plugin != nil {
 		ec.Plugin, ec.Parsed = r.Plugin.Name(), r.Parsed
 	}
-	if s.opts.History != nil {
-		if err := s.opts.History.Append(history.Record{TS: started, Session: s.id, Line: r.Line, Plugin: ec.Plugin,
-			Signature: ec.Parsed.Signature, ExitClass: string(ec.ExitClass), DurationMS: dur.Milliseconds()}); err != nil {
-			s.opts.Logger.Warn("history append failed", "err", err)
-		}
-	}
+	s.recordHistory(r, ec)
 	if ec.Plugin == "" {
 		return // passthrough commands never feed the model
 	}
@@ -210,37 +205,7 @@ func (s *Session) Finish(ctx context.Context, r Route, exitCode int, dur time.Du
 		s.opts.Entities.RefreshWait(ctx, ec.Plugin, scopes, RefreshBudget)
 	}
 
-	if s.opts.Strategy != nil && ec.Parsed.Signature != "" {
-		ev := core.CommandEvent{Plugin: ec.Plugin, Signature: ec.Parsed.Signature, ExitClass: ec.ExitClass,
-			EntityRefs: s.entityRefs(r.Plugin, ec.Parsed), At: started}
-		if prev != nil && prev.Plugin == ec.Plugin {
-			ev.PrevSignature, ev.PrevExitClass = prev.Parsed.Signature, prev.ExitClass
-		}
-		s.opts.Strategy.Observe(ev)
-	}
-}
-
-// entityRefs maps positional arguments of a command to known cached entities.
-func (s *Session) entityRefs(p core.CLIPlugin, pc core.ParsedCommand) []core.EntityRef {
-	if len(pc.Args) == 0 || s.opts.Entities == nil {
-		return nil
-	}
-	scope := pc.Namespace
-	if scope == "" {
-		scope = s.ActiveScope(p.Name())
-	}
-	var refs []core.EntityRef
-	for _, pr := range p.Probes() {
-		snap := s.Entities(p.Name(), pr.Kind(), scope)
-		for _, e := range snap.Entities {
-			for _, a := range pc.Args {
-				if a == e.Name {
-					refs = append(refs, core.EntityRef{Kind: e.Kind, Name: e.Name})
-				}
-			}
-		}
-	}
-	return refs
+	s.learn(r, ec, prev)
 }
 
 // Suggest ranks next-command suggestions for the current state.

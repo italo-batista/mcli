@@ -193,11 +193,11 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 **Independent Test**: quickstart.md Scenario 7.
 
-- [ ] T067 [P] [US4] Write profile tests: Observe increments user counts; `docker stats` overtakes after 5 repetitions; Flush merges deltas from two concurrent sessions without loss (flock); recency cap 2 000; corrupted profile.json → reset with warning in `internal/recommender/defaultmodel/profile_test.go`
-- [ ] T068 [US4] Implement profile persistence (data-model.md UserProfile.transitions, UserProfile.unigrams, UserProfile.entity_recency; merge rule) with periodic 30 s and on-exit Flush in `internal/recommender/defaultmodel/profile.go`
-- [ ] T069 [US4] Hook session to call Observe + sanitized history append after each plugin command (skip passthrough; respect `history.enabled`) in `internal/shell/learn.go`
-- [ ] T070 [US4] Implement `mcli history clear [--yes]` (truncate history, reset user counts, keep priors) in `internal/cli/history.go` with test `internal/cli/history_test.go`
-- [ ] T071 [P] [US4] Implement offline evaluation harness computing Hit@1/Hit@3/MRR on held-out workflow sequences from `training/data/workflows` (cold start ≥ 50% Hit@3; personalized improves) in `internal/recommender/defaultmodel/eval_test.go`
+- [X] T067 [P] [US4] Write profile tests: Observe increments user counts; `docker stats` overtakes after 5 repetitions; Flush merges deltas from two concurrent sessions without loss (flock); recency cap 2 000; corrupted profile.json → reset with warning in `internal/recommender/defaultmodel/profile_test.go`
+- [X] T068 [US4] Implement profile persistence (data-model.md UserProfile.transitions, UserProfile.unigrams, UserProfile.entity_recency; merge rule) with periodic 30 s and on-exit Flush in `internal/recommender/defaultmodel/profile.go`
+- [X] T069 [US4] Hook session to call Observe + sanitized history append after each plugin command (skip passthrough; respect `history.enabled`) in `internal/shell/learn.go`
+- [X] T070 [US4] Implement `mcli history clear [--yes]` (truncate history, reset user counts, keep priors) in `internal/cli/history.go` with test `internal/cli/history_test.go`
+- [X] T071 [P] [US4] Implement offline evaluation harness computing Hit@1/Hit@3/MRR on held-out workflow sequences from `training/data/workflows` (cold start ≥ 50% Hit@3; personalized improves) in `internal/recommender/defaultmodel/eval_test.go`
 
 **Checkpoint**: personalization verified.
 

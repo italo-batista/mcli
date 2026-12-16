@@ -101,6 +101,7 @@ func (a *App) runShell(ctx context.Context) error {
 	a.Logger.Info("session start", "session", s.ID(), "plugins", len(plugins))
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
+	go s.AutoFlush(ctx, shell.FlushInterval)
 	m := shell.NewModel(ctx, s, nil)
 	p := tea.NewProgram(m, tea.WithInput(a.In), tea.WithOutput(a.Out), tea.WithContext(ctx))
 	_, err = p.Run()
