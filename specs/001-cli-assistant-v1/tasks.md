@@ -235,9 +235,9 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [X] T081 [P] Add `.goreleaser.yaml` (CGO_ENABLED=0; darwin/linux × amd64/arm64; archives; checksums; `brews` to `italo-batista/homebrew-tap` with `HOMEBREW_TAP_GITHUB_TOKEN`) and `packaging/homebrew/mcli.rb.tmpl`
 - [X] T082 [P] Add GitHub Actions `.github/workflows/ci.yml` (gofmt check, golangci-lint, go vet, `go test -race ./...`, govulncheck, cross-build matrix, `goreleaser check`, registry-build validation, ruff + pytest in training/), `.github/workflows/release.yml` (tag → GoReleaser), `.github/workflows/registry.yml` (build + upload registry-seed/dist to `registry` release)
 - [X] T083 [P] Add `.github/pull_request_template.md` with sections required by Constitution XI (what, why, architectural impact, tests, bug-hunt findings)
-- [ ] T084 [P] Write `README.md` (install via brew, build from source, quickstart, commands, key bindings, privacy statement, troubleshooting) and `docs/architecture/v0.1.0.md` (components, data flows, Mermaid diagrams, local observability)
-- [ ] T085a [P] Document external release dependencies (create GitHub release `registry`, create `italo-batista/homebrew-tap`, set `HOMEBREW_TAP_GITHUB_TOKEN`) and the `file://` registry fallback in `docs/releasing.md`
-- [ ] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`
+- [X] T084 [P] Write `README.md` (install via brew, build from source, quickstart, commands, key bindings, privacy statement, troubleshooting) and `docs/architecture/v0.1.0.md` (components, data flows, Mermaid diagrams, local observability)
+- [X] T085a [P] Document external release dependencies (create GitHub release `registry`, create `italo-batista/homebrew-tap`, set `HOMEBREW_TAP_GITHUB_TOKEN`) and the `file://` registry fallback in `docs/releasing.md`
+- [X] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`
 - [ ] T086 Run quickstart.md scenarios 1–9 manually/automatically with fakecli and fix discrepancies
 - [ ] T087 Bug-hunting pass (Constitution X): edge inputs (empty line, unicode, very long lines, unmatched quotes), `go test -race -count=3`, timeouts/cancellation, dependency failure modes, terminal restoration; record findings in `specs/001-cli-assistant-v1/bug-hunt.md` and add regression tests
 - [ ] T088 Run `gofmt -l`, `go vet`, `golangci-lint run` (if available), `go test -race -cover ./...`; ensure zero findings
