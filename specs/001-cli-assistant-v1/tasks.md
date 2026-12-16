@@ -230,11 +230,11 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T079 [P] Implement `mcli doctor [--json]` (config valid, plugins verified, binaries on PATH, probe dry-run with timeout, local metrics snapshot) in `internal/cli/doctor.go` with test `internal/cli/doctor_test.go`
-- [ ] T080 [P] Implement `mcli version` (version, commit, date, plugin API version) in `internal/cli/version.go`
-- [ ] T081 [P] Add `.goreleaser.yaml` (CGO_ENABLED=0; darwin/linux × amd64/arm64; archives; checksums; `brews` to `italo-batista/homebrew-tap` with `HOMEBREW_TAP_GITHUB_TOKEN`) and `packaging/homebrew/mcli.rb.tmpl`
-- [ ] T082 [P] Add GitHub Actions `.github/workflows/ci.yml` (gofmt check, golangci-lint, go vet, `go test -race ./...`, govulncheck, cross-build matrix, `goreleaser check`, registry-build validation, ruff + pytest in training/), `.github/workflows/release.yml` (tag → GoReleaser), `.github/workflows/registry.yml` (build + upload registry-seed/dist to `registry` release)
-- [ ] T083 [P] Add `.github/pull_request_template.md` with sections required by Constitution XI (what, why, architectural impact, tests, bug-hunt findings)
+- [X] T079 [P] Implement `mcli doctor [--json]` (config valid, plugins verified, binaries on PATH, probe dry-run with timeout, local metrics snapshot) in `internal/cli/doctor.go` with test `internal/cli/doctor_test.go`
+- [X] T080 [P] Implement `mcli version` (version, commit, date, plugin API version) in `internal/cli/version.go`
+- [X] T081 [P] Add `.goreleaser.yaml` (CGO_ENABLED=0; darwin/linux × amd64/arm64; archives; checksums; `brews` to `italo-batista/homebrew-tap` with `HOMEBREW_TAP_GITHUB_TOKEN`) and `packaging/homebrew/mcli.rb.tmpl`
+- [X] T082 [P] Add GitHub Actions `.github/workflows/ci.yml` (gofmt check, golangci-lint, go vet, `go test -race ./...`, govulncheck, cross-build matrix, `goreleaser check`, registry-build validation, ruff + pytest in training/), `.github/workflows/release.yml` (tag → GoReleaser), `.github/workflows/registry.yml` (build + upload registry-seed/dist to `registry` release)
+- [X] T083 [P] Add `.github/pull_request_template.md` with sections required by Constitution XI (what, why, architectural impact, tests, bug-hunt findings)
 - [ ] T084 [P] Write `README.md` (install via brew, build from source, quickstart, commands, key bindings, privacy statement, troubleshooting) and `docs/architecture/v0.1.0.md` (components, data flows, Mermaid diagrams, local observability)
 - [ ] T085a [P] Document external release dependencies (create GitHub release `registry`, create `italo-batista/homebrew-tap`, set `HOMEBREW_TAP_GITHUB_TOKEN`) and the `file://` registry fallback in `docs/releasing.md`
 - [ ] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`

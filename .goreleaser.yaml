@@ -1,0 +1,70 @@
+# GoReleaser configuration for mcli (single static binary, Homebrew tap).
+# Docs: https://goreleaser.com — validate with `goreleaser check`.
+version: 2
+
+project_name: mcli
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: mcli
+    main: ./cmd/mcli
+    binary: mcli
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }} -X main.commit={{ .ShortCommit }} -X main.date={{ .Date }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: mcli
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^test:", "^style:", "^chore:"]
+
+release:
+  github:
+    owner: italo-batista
+    name: mcli
+  draft: false
+  prerelease: auto
+
+brews:
+  - name: mcli
+    repository:
+      owner: italo-batista
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: https://github.com/italo-batista/mcli
+    description: Interactive assistant for docker and kubectl with contextual autocomplete — no LLM, fully local
+    license: GPL-3.0-only
+    commit_author:
+      name: mcli-release-bot
+      email: noreply@github.com
+    install: |
+      bin.install "mcli"
+    test: |
+      assert_match version.to_s, shell_output("#{bin}/mcli version")
