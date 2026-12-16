@@ -1,0 +1,152 @@
+{
+  "skills": {
+    "anti-slop-machine": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "2510cefc96865fd1dc5a550614622f25ed585d1affd73accb2bb213a6affefb4",
+      "skillPath": "skills/anti-slop-machine/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "caveman": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "design-by-ai": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "9142ea311b9b2ee98006ba82fc991d45f57bd41d52663af38447527061cdf73e",
+      "skillPath": "skills/design-by-ai/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-by-humans": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "eb6d18e1e162e400f46a7440af22fd33b19a595a4377c8886c695d1224554096",
+      "skillPath": "skills/design-by-humans/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-by-principles": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "9ccd330d5a5aa0cdbfdc439dd2710272f3703147c9c4eff046ea9dbcdf846cae",
+      "skillPath": "skills/design-by-principles/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-by-process": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "64437f211c5bedbd52a8048ae9ada8d016da29444030ae8e9621e5e1604d2369",
+      "skillPath": "skills/design-by-process/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-by-structural-principles": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "7c0d153d066d9d7b96fae3d5133701f1412fb4b8b97a3a6434239c1dd9a0f6f0",
+      "skillPath": "skills/design-by-structural-principles/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-developers": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "fe347af87c4c12e46b58a77642c4e55baf07b123f9f7b7c9597bc7129d3e4c5b",
+      "skillPath": "skills/design-for-developers/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-high-availability": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "2db59497b4591b2fd16f7049e6d9fafca08013c116e8825eabfe728761e60da6",
+      "skillPath": "skills/design-for-high-availability/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-performance": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "815d368168436e6a5c318fd24a63c03e8c1ac939c132458b3b8d732873d89226",
+      "skillPath": "skills/design-for-performance/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-resiliency": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "e7464d1d8d10e22fbc9bdebd26717910348866c12bbf4124fab7e9b97f670919",
+      "skillPath": "skills/design-for-resiliency/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-scalability": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "39208f64de0c86d267ef86e6d58d1829ae8949ea022ef4545c5f12782187472c",
+      "skillPath": "skills/design-for-scalability/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-security": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "758ed4a696f58fe30421e651a6c9f5f896aa0fb07d3015fc2f6da16237a2d3b1",
+      "skillPath": "skills/design-for-security/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-simplicity": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "9cc2b5e2b712d297c39f9e36d063e0d6cddf2a75cfce37720520d30dafc6e6ca",
+      "skillPath": "skills/design-for-simplicity/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-testability": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "cd7ed9753d464ee35eda7f563620140f3f7800a0011524bae737781463862411",
+      "skillPath": "skills/design-for-testability/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-the-cloud": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "d97d5cd277e420086b44ceb6f8057caae50b53f70afac87ae555238f4d77e877",
+      "skillPath": "skills/design-for-the-cloud/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-trust": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "9a8a0eb7709835f71920c7bd15d87218e1c9fca64823b2c5fe9a11f444c8386a",
+      "skillPath": "skills/design-for-trust/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-for-visibility": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "d3d51ea6eeede385b0395fd903e12cb9df9911df9455b2c101d773a9fca24576",
+      "skillPath": "skills/design-for-visibility/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-to-be-built": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "74fcdb69a3a2ff8737a8b6cdeaf1d03ca91446bcc1351cdeae1541e9102bf5af",
+      "skillPath": "skills/design-to-be-built/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-to-be-operated": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "d057f30712f1c075d95540a19e3a5a1fbc851b9739b766a5f25a76ed83d1447b",
+      "skillPath": "skills/design-to-be-operated/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    },
+    "design-to-be-released": {
+      "commit": "9e752f4ec75fbe8ddb206f442d73d028a4b2f9e9",
+      "computedHash": "9229c3c47af96981586f67744194458a324fd8c67d4202b9adff9186a098d576",
+      "skillPath": "skills/design-to-be-released/SKILL.md",
+      "source": "mcandeia/design-principles",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
