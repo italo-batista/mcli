@@ -51,49 +51,49 @@ required by every story (user increment 1).
 
 ### Core contracts
 
-- [ ] T005 Define domain types in `internal/core/types.go`: EntityKind, Entity (data-model.md Entity.Kind, Entity.Scope, Entity.Failing, Entity.SeenAt), ParsedCommand, ExecutedCommand (data-model.md ExecutedCommand.ExitClass, ExecutedCommand.OutputTail — in memory only), Signal, Suggestion (data-model.md Suggestion.Kind, Suggestion.Replace), CompletionRequest (data-model.md CompletionRequest.Expect), CommandEvent, EntitySnapshot, MetricsQuery/MetricSeries — with doc comments
-- [ ] T006 Define interfaces CLIPlugin, EntityProbe, Runner, RecommenderStrategy, MetricsProvider, SessionView exactly as contracts/go-interfaces.md in `internal/core/interfaces.go`
-- [ ] T007 [P] Implement user-facing error type (what/cause/next-step + exit code constants 0–5 from contracts/cli-commands.md) and ProbeError classes (`binary_missing`, `unreachable`, `timeout`, `parse_error`, `permission`) in `internal/core/errors.go`
+- [X] T005 Define domain types in `internal/core/types.go`: EntityKind, Entity (data-model.md Entity.Kind, Entity.Scope, Entity.Failing, Entity.SeenAt), ParsedCommand, ExecutedCommand (data-model.md ExecutedCommand.ExitClass, ExecutedCommand.OutputTail — in memory only), Signal, Suggestion (data-model.md Suggestion.Kind, Suggestion.Replace), CompletionRequest (data-model.md CompletionRequest.Expect), CommandEvent, EntitySnapshot, MetricsQuery/MetricSeries — with doc comments
+- [X] T006 Define interfaces CLIPlugin, EntityProbe, Runner, RecommenderStrategy, MetricsProvider, SessionView exactly as contracts/go-interfaces.md in `internal/core/interfaces.go`
+- [X] T007 [P] Implement user-facing error type (what/cause/next-step + exit code constants 0–5 from contracts/cli-commands.md) and ProbeError classes (`binary_missing`, `unreachable`, `timeout`, `parse_error`, `permission`) in `internal/core/errors.go`
 
 ### Paths & atomic storage
 
-- [ ] T008 [P] Write tests for XDG/MCLI_HOME resolution, 0700/0600 permissions, atomic write, and cross-process flock in `internal/paths/paths_test.go`
-- [ ] T009 Implement `internal/paths/paths.go` (Config/Data/State/Cache dirs per contracts/local-files.md) and `internal/paths/atomic.go` (WriteFileAtomic with temp+fsync+rename, Lock/Unlock via syscall.Flock)
+- [X] T008 [P] Write tests for XDG/MCLI_HOME resolution, 0700/0600 permissions, atomic write, and cross-process flock in `internal/paths/paths_test.go`
+- [X] T009 Implement `internal/paths/paths.go` (Config/Data/State/Cache dirs per contracts/local-files.md) and `internal/paths/atomic.go` (WriteFileAtomic with temp+fsync+rename, Lock/Unlock via syscall.Flock)
 
 ### Configuration (persistent)
 
-- [ ] T010 [P] Write table-driven tests for config defaults, load/save round-trip, per-key validation and rejection keeping previous value, unknown-key rejection on set, preservation of unknown keys on load, corrupted YAML → actionable error naming the file, in `internal/config/config_test.go`
-- [ ] T011 Implement `internal/config/config.go` with key registry for data-model.md Config.recommender.model, Config.registry.url, Config.cache.ttl, Config.probe.timeout, Config.suggestions.max, Config.history.enabled (defaults/limits as defined there), YAML via go.yaml.in/yaml/v3, `schema_version: 1`, atomic save; model validator injected as a func to avoid importing recommender
+- [X] T010 [P] Write table-driven tests for config defaults, load/save round-trip, per-key validation and rejection keeping previous value, unknown-key rejection on set, preservation of unknown keys on load, corrupted YAML → actionable error naming the file, in `internal/config/config_test.go`
+- [X] T011 Implement `internal/config/config.go` with key registry for data-model.md Config.recommender.model, Config.registry.url, Config.cache.ttl, Config.probe.timeout, Config.suggestions.max, Config.history.enabled (defaults/limits as defined there), YAML via go.yaml.in/yaml/v3, `schema_version: 1`, atomic save; model validator injected as a func to avoid importing recommender
 
 ### Sanitized history storage
 
-- [ ] T012 [P] Create reference secret corpus `internal/history/testdata/secrets.txt` (≥30 lines: flag passwords, `-p` docker login, env assignments, URL userinfo, bearer headers, GitHub/AWS/Slack/JWT tokens, high-entropy strings) plus expected sanitized outputs, and tests in `internal/history/sanitize_test.go` asserting no secret survives (SC-008) and benign commands are unchanged
-- [ ] T013 Implement RE2 sanitizer per research.md §R11 in `internal/history/sanitize.go`
-- [ ] T014 [P] Write tests for append-only JSONL store (concurrent appenders, 10 000-line cap compaction, clear) in `internal/history/store_test.go`
-- [ ] T015 Implement history store for data-model.md HistoryRecord.line (sanitized before write) in `internal/history/store.go`
+- [X] T012 [P] Create reference secret corpus `internal/history/testdata/secrets.txt` (≥30 lines: flag passwords, `-p` docker login, env assignments, URL userinfo, bearer headers, GitHub/AWS/Slack/JWT tokens, high-entropy strings) plus expected sanitized outputs, and tests in `internal/history/sanitize_test.go` asserting no secret survives (SC-008) and benign commands are unchanged
+- [X] T013 Implement RE2 sanitizer per research.md §R11 in `internal/history/sanitize.go`
+- [X] T014 [P] Write tests for append-only JSONL store (concurrent appenders, 10 000-line cap compaction, clear) in `internal/history/store_test.go`
+- [X] T015 Implement history store for data-model.md HistoryRecord.line (sanitized before write) in `internal/history/store.go`
 
 ### Telemetry (local only)
 
-- [ ] T016 [P] Implement slog JSON logger with size rotation (5 MiB × 3) and `--debug`/`MCLI_DEBUG` level in `internal/telemetry/log.go` with tests in `internal/telemetry/log_test.go`
-- [ ] T017 [P] Implement local counters + fixed-bucket latency histograms with bounded labels and merge-into `metrics.json` (data-model.md Local Metrics) in `internal/telemetry/metrics.go` with tests in `internal/telemetry/metrics_test.go`
+- [X] T016 [P] Implement slog JSON logger with size rotation (5 MiB × 3) and `--debug`/`MCLI_DEBUG` level in `internal/telemetry/log.go` with tests in `internal/telemetry/log_test.go`
+- [X] T017 [P] Implement local counters + fixed-bucket latency histograms with bounded labels and merge-into `metrics.json` (data-model.md Local Metrics) in `internal/telemetry/metrics.go` with tests in `internal/telemetry/metrics_test.go`
 
 ### Declarative plugin model
 
-- [ ] T018 [P] Write tests for the minimal path language (`a.b`, `a[].b`, `a[0].b`, depth limit 12, invalid segments) in `internal/plugin/jsonpath/jsonpath_test.go`
-- [ ] T019 Implement path parser/evaluator over `any` JSON values in `internal/plugin/jsonpath/jsonpath.go`
-- [ ] T020 Implement package types + strict decoding + `Validate()` in `internal/plugin/package.go` enforcing data-model.md PluginPackage.plugin_api_version, PluginPackage.name, PluginPackage.version, PluginPackage.description, PluginPackage.binary, probe argv[0]==binary, RE2 patterns ≤512 chars, template slots ∈ declared kinds (contracts/plugin-package.md constraints)
-- [ ] T021 [P] Write validation tests with valid and invalid fixtures (unknown field, bad name, argv[0] mismatch, bad regex, undeclared slot, wrong api version) in `internal/plugin/package_test.go` and `internal/plugin/testdata/`
-- [ ] T022 [P] Write tests for line tokenizer (quotes, escapes, shell-operator detection), catalog walk, signature computation (incl. kubectl `get pods` signature_arg), and completion context (`Expect` = subcommand/flag/flag_value/arg, prefix, `-n` namespace extraction) in `internal/plugin/catalog/catalog_test.go`
-- [ ] T023 Implement tokenizer and catalog walker (data-model.md Catalog Command.signature_arg, Flag.takes_value, Flag.value_kind, Arg.kind, Template.tags) in `internal/plugin/catalog/catalog.go`
-- [ ] T024 [P] Write probe-parsing tests from fixtures `internal/plugin/testdata/docker_ps.jsonl`, `docker_images.jsonl`, `kubectl_pods_crashloop.json`, `kubectl_namespaces.json`, `kubectl_config_view.json` asserting entity names, scopes, states and Failing flags (CrashLoopBackOff, ImagePullBackOff, Error, OOMKilled, Failed; docker `Exited (1)`, dead, restarting; `Exited (0)` not failing) in `internal/plugin/probe_test.go`
-- [ ] T025 Implement declarative EntityProbe (formats json/jsonl/lines, `{scope}` whole-element substitution with namespace validation, failure rules equals/in/matches) using core.Runner in `internal/plugin/probe.go`
-- [ ] T026 Implement declarative CLIPlugin (Classify, ExtractSignals via error_extractors on OutputTail, Metrics() returns nil,false) and `Load(bytes) (core.CLIPlugin, error)` in `internal/plugin/plugin.go` with tests in `internal/plugin/plugin_test.go`
+- [X] T018 [P] Write tests for the minimal path language (`a.b`, `a[].b`, `a[0].b`, depth limit 12, invalid segments) in `internal/plugin/jsonpath/jsonpath_test.go`
+- [X] T019 Implement path parser/evaluator over `any` JSON values in `internal/plugin/jsonpath/jsonpath.go`
+- [X] T020 Implement package types + strict decoding + `Validate()` in `internal/plugin/package.go` enforcing data-model.md PluginPackage.plugin_api_version, PluginPackage.name, PluginPackage.version, PluginPackage.description, PluginPackage.binary, probe argv[0]==binary, RE2 patterns ≤512 chars, template slots ∈ declared kinds (contracts/plugin-package.md constraints)
+- [X] T021 [P] Write validation tests with valid and invalid fixtures (unknown field, bad name, argv[0] mismatch, bad regex, undeclared slot, wrong api version) in `internal/plugin/package_test.go` and `internal/plugin/testdata/`
+- [X] T022 [P] Write tests for line tokenizer (quotes, escapes, shell-operator detection), catalog walk, signature computation (incl. kubectl `get pods` signature_arg), and completion context (`Expect` = subcommand/flag/flag_value/arg, prefix, `-n` namespace extraction) in `internal/plugin/catalog/catalog_test.go`
+- [X] T023 Implement tokenizer and catalog walker (data-model.md Catalog Command.signature_arg, Flag.takes_value, Flag.value_kind, Arg.kind, Template.tags) in `internal/plugin/catalog/catalog.go`
+- [X] T024 [P] Write probe-parsing tests from fixtures `internal/plugin/testdata/docker_ps.jsonl`, `docker_images.jsonl`, `kubectl_pods_crashloop.json`, `kubectl_namespaces.json`, `kubectl_config_view.json` asserting entity names, scopes, states and Failing flags (CrashLoopBackOff, ImagePullBackOff, Error, OOMKilled, Failed; docker `Exited (1)`, dead, restarting; `Exited (0)` not failing) in `internal/plugin/probe_test.go`
+- [X] T025 Implement declarative EntityProbe (formats json/jsonl/lines, `{scope}` whole-element substitution with namespace validation, failure rules equals/in/matches) using core.Runner in `internal/plugin/probe.go`
+- [X] T026 Implement declarative CLIPlugin (Classify, ExtractSignals via error_extractors on OutputTail, Metrics() returns nil,false) and `Load(bytes) (core.CLIPlugin, error)` in `internal/plugin/plugin.go` with tests in `internal/plugin/plugin_test.go`
 
 ### Execution port
 
-- [ ] T027 [P] Implement os/exec Runner (argv only, ctx cancellation kills process group, stdout/stderr capture caps) in `internal/exec/runner.go` with tests in `internal/exec/runner_test.go`
-- [ ] T028 [P] Implement fake target CLI driven by `FAKECLI_SCENARIO` (scenarios: `healthy`, `crashloop`, `daemon_down`, `slow`, `interactive`) serving fixture outputs for probe argv and simple command outputs in `internal/testutil/fakecli/main.go` with fixtures under `internal/testutil/fakecli/scenarios/`
-- [ ] T029 [P] Implement `internal/testutil/testutil.go` helpers: temp MCLI_HOME, build fakecli into a temp PATH dir, fake core.Runner with scripted responses
+- [X] T027 [P] Implement os/exec Runner (argv only, ctx cancellation kills process group, stdout/stderr capture caps) in `internal/exec/runner.go` with tests in `internal/exec/runner_test.go`
+- [X] T028 [P] Implement fake target CLI driven by `FAKECLI_SCENARIO` (scenarios: `healthy`, `crashloop`, `daemon_down`, `slow`, `interactive`) serving fixture outputs for probe argv and simple command outputs in `internal/testutil/fakecli/main.go` with fixtures under `internal/testutil/fakecli/scenarios/`
+- [X] T029 [P] Implement `internal/testutil/testutil.go` helpers: temp MCLI_HOME, build fakecli into a temp PATH dir, fake core.Runner with scripted responses
 
 **Checkpoint**: Foundation ready — `go test -race ./internal/...` green.
 

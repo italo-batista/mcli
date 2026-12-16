@@ -1,0 +1,4 @@
+{"apiVersion":"v1","kind":"List","items":[
+ {"metadata":{"name":"default"},"status":{"phase":"Active"}},
+ {"metadata":{"name":"kube-system"},"status":{"phase":"Active"}},
+ {"metadata":{"name":"shop"},"status":{"phase":"Active"}}]}
