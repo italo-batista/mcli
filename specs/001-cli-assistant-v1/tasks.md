@@ -321,3 +321,18 @@ directory. When a cycle starts, it replaces the task here with a link to its spe
 ### v3 — `003-shell-resource-charts`
 
 - [ ] T100 Resource charts in the session through `MetricsProvider` (pod counts by status/namespace, CPU/memory) (#5)
+
+### Repository hygiene (non-critical)
+
+- [ ] T101 [P] `CONTRIBUTING.md` (setup, make targets, SDD flow, PR rules, plugin authoring, branch protection) (#16)
+- [ ] T102 [P] Plugin format and public interfaces in `docs/api/` (JSON Schema for plugin/priors/index, validated in CI) (#17)
+- [ ] T103 [P] `.github/CODEOWNERS` (#18)
+- [ ] T104 [P] AI agent context files (`CLAUDE.md` / `AGENTS.md`) (#19)
+- [ ] T105 [P] ADRs for the key decisions in `docs/adr/` (#20)
+- [ ] T106 Pre-commit hooks (lefthook/pre-commit: gofmt, vet, golangci-lint, ruff, gitleaks) (#21)
+- [ ] T107 [P] `.editorconfig` (#22)
+- [ ] T108 Configure and document branch protection for `main` (#23)
+- [ ] T109 [P] CodeQL scanning in `.github/workflows/` (#24)
+- [ ] T110 [P] Secrets detection with gitleaks in CI (allowlist for the sanitizer fixtures) (#25)
+- [ ] T111 [P] `SECURITY.md` and private vulnerability reporting (#26)
+- [ ] T112 [P] `.github/dependabot.yml` for gomod, github-actions and pip (#27)
