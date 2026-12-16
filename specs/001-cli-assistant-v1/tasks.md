@@ -240,7 +240,7 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 - [X] T085 Update `CHANGELOG.md` for 0.1.0 and verify `VERSION`
 - [X] T086 Run quickstart.md scenarios 1–9 manually/automatically with fakecli and fix discrepancies
 - [X] T087 Bug-hunting pass (Constitution X): edge inputs (empty line, unicode, very long lines, unmatched quotes), `go test -race -count=3`, timeouts/cancellation, dependency failure modes, terminal restoration; record findings in `specs/001-cli-assistant-v1/bug-hunt.md` and add regression tests
-- [ ] T088 Run `gofmt -l`, `go vet`, `golangci-lint run` (if available), `go test -race -cover ./...`; ensure zero findings
+- [X] T088 Run `gofmt -l`, `go vet`, `golangci-lint run` (if available), `go test -race -cover ./...`; ensure zero findings
 
 ---
 
