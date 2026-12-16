@@ -176,12 +176,12 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 **Independent Test**: quickstart.md Scenario 5 and US3 acceptance scenarios.
 
-- [ ] T061 [P] [US3] Write BM25 index tests (tokenization of templates/descriptions, ranking, empty query) in `internal/recommender/defaultmodel/bm25_test.go`
-- [ ] T062 [US3] Implement BM25 index built at strategy init from active catalogs in `internal/recommender/defaultmodel/bm25.go`
-- [ ] T063 [P] [US3] Write Complete tests: `kubectl ge` → get; `kubectl logs w` → web-1, worker-2 from cache; `docker run --` → flags with descriptions; `-n` value → namespaces; daemon down → catalog completions + no block; p95 compute < 5 ms benchmark (`BenchmarkComplete`) in `internal/recommender/defaultmodel/complete_test.go`
-- [ ] T064 [US3] Implement Complete (prefix hard filter + BM25 + transition prior + entity recency; Replace ranges; telemetry operation=complete latency) in `internal/recommender/defaultmodel/complete.go`
-- [ ] T065 [US3] Implement ghost text (→/End/Tab accept), dropdown (Tab/Shift-Tab cycle, ↑/↓ navigate, Esc close), 30 ms debounce, in `internal/shell/completion.go` and integrate in `internal/shell/model.go`
-- [ ] T066 [P] [US3] Write model tests for ghost-text acceptance, dropdown navigation, ↑/↓ falling back to history when dropdown closed, and accept-only-fills invariant in `internal/shell/completion_test.go`
+- [X] T061 [P] [US3] Write BM25 index tests (tokenization of templates/descriptions, ranking, empty query) in `internal/recommender/defaultmodel/bm25_test.go`
+- [X] T062 [US3] Implement BM25 index built at strategy init from active catalogs in `internal/recommender/defaultmodel/bm25.go`
+- [X] T063 [P] [US3] Write Complete tests: `kubectl ge` → get; `kubectl logs w` → web-1, worker-2 from cache; `docker run --` → flags with descriptions; `-n` value → namespaces; daemon down → catalog completions + no block; p95 compute < 5 ms benchmark (`BenchmarkComplete`) in `internal/recommender/defaultmodel/complete_test.go`
+- [X] T064 [US3] Implement Complete (prefix hard filter + BM25 + transition prior + entity recency; Replace ranges; telemetry operation=complete latency) in `internal/recommender/defaultmodel/complete.go`
+- [X] T065 [US3] Implement ghost text (→/End/Tab accept), dropdown (Tab/Shift-Tab cycle, ↑/↓ navigate, Esc close), 30 ms debounce, in `internal/shell/completion.go` and integrate in `internal/shell/model.go`
+- [X] T066 [P] [US3] Write model tests for ghost-text acceptance, dropdown navigation, ↑/↓ falling back to history when dropdown closed, and accept-only-fills invariant in `internal/shell/completion_test.go`
 
 **Checkpoint**: US3 functional independently on top of foundation + session.
 

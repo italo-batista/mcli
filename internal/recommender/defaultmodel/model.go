@@ -53,6 +53,7 @@ type Model struct {
 	prof    *Profile         // everything known (disk + this session)
 	pending *Profile         // this session's changes not yet flushed
 	priors  map[string]*dist // plugin name@version -> normalized priors
+	indexes map[string]*BM25 // plugin name@version -> template search index
 	now     func() time.Time
 	warning error // non-fatal load problem (corrupt profile), reported once
 }
@@ -60,7 +61,7 @@ type Model struct {
 // New builds the model, loading the local profile when a path is configured.
 func New(d recommender.Deps) (*Model, error) {
 	m := &Model{metrics: d.Metrics, profilePath: d.ProfilePath, prof: NewProfile(), pending: NewProfile(),
-		priors: map[string]*dist{}, now: time.Now}
+		priors: map[string]*dist{}, indexes: map[string]*BM25{}, now: time.Now}
 	if m.metrics == nil {
 		m.metrics = telemetry.Default
 	}

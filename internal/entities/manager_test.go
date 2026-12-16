@@ -211,3 +211,13 @@ func TestConcurrentAccess(t *testing.T) {
 	wg.Wait()
 	m.Wait()
 }
+
+func TestContextKindServedFromContextProbe(t *testing.T) {
+	m, _, _ := setup(t)
+	m.Get("kubectl", core.KindContext, "")
+	m.Wait()
+	snap := m.Get("kubectl", core.KindContext, "")
+	if len(snap.Entities) != 1 || snap.Entities[0].Name != "dev" {
+		t.Fatalf("contexts %+v", snap)
+	}
+}

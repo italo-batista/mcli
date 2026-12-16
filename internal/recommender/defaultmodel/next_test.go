@@ -14,7 +14,7 @@ import (
 	"github.com/italo-batista/mcli/internal/testutil"
 )
 
-func load(t *testing.T, name string) *plugin.Plugin {
+func load(t testing.TB, name string) *plugin.Plugin {
 	t.Helper()
 	p, err := plugin.Load(testutil.ReadFile(t, "internal/plugin/testdata/"+name+".json"), testutil.NewFakeRunner())
 	if err != nil {
@@ -23,7 +23,9 @@ func load(t *testing.T, name string) *plugin.Plugin {
 	return p
 }
 
-func newModel(t *testing.T) *defaultmodel.Model {
+func newModel(t *testing.T) *defaultmodel.Model { return newModelTB(t) }
+
+func newModelTB(t testing.TB) *defaultmodel.Model {
 	t.Helper()
 	m, err := defaultmodel.New(recommender.Deps{Metrics: telemetry.NewRegistry()})
 	if err != nil {

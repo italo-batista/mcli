@@ -131,8 +131,15 @@ func (m *Manager) probeFor(k key) core.EntityProbe {
 
 // Get returns cached entities without blocking. Missing or expired data triggers an
 // asynchronous refresh (at most one in flight per key).
+// Kinds produced only by context probes (e.g. "context") are served from them.
 func (m *Manager) Get(plugin string, kind core.EntityKind, scope string) core.EntitySnapshot {
-	return m.get(key{plugin, kind, scope})
+	k := key{plugin, kind, scope}
+	m.mu.Lock()
+	if m.probeFor(k) == nil && m.probeFor(key{plugin, core.EntityKind(activePrefix) + kind, ""}) != nil {
+		k = key{plugin, core.EntityKind(activePrefix) + kind, ""}
+	}
+	m.mu.Unlock()
+	return m.get(k)
 }
 
 func (m *Manager) get(k key) core.EntitySnapshot {

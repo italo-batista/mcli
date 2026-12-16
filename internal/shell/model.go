@@ -222,19 +222,27 @@ func (m *Model) key(k tea.KeyMsg) tea.Cmd {
 		if m.cursor > 0 {
 			m.cursor--
 		}
+		m.refreshCompletions()
 		return nil
 	case tea.KeyRight, tea.KeyCtrlF:
 		if m.cursor == len(m.input) && len(m.comp) > 0 {
 			m.acceptCompletion()
 		} else if m.cursor < len(m.input) {
 			m.cursor++
+			m.refreshCompletions()
 		}
 		return nil
 	case tea.KeyHome, tea.KeyCtrlA:
 		m.cursor = 0
+		m.refreshCompletions()
 		return nil
 	case tea.KeyEnd, tea.KeyCtrlE:
+		if m.cursor == len(m.input) && len(m.comp) > 0 {
+			m.acceptCompletion()
+			return nil
+		}
 		m.cursor = len(m.input)
+		m.refreshCompletions()
 		return nil
 	case tea.KeyBackspace:
 		if m.cursor > 0 {
