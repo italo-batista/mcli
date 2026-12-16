@@ -223,8 +223,8 @@ suggestion 1 targets that pod; Alt+1 fills, only Enter runs.
 
 **Independent Test**: quickstart.md Scenario 8.
 
-- [ ] T077 [US6] Implement `mcli config get [key]`, `config set <key> <value>` (exit 2 on invalid, lists models for recommender.model), `config list` in `internal/cli/config.go`
-- [ ] T078 [P] [US6] Write CLI tests: persistence across fresh process (new cobra root), invalid TTL/URL rejected and unchanged, unknown model lists `default` in `internal/cli/config_test.go`
+- [X] T077 [US6] Implement `mcli config get [key]`, `config set <key> <value>` (exit 2 on invalid, lists models for recommender.model), `config list` in `internal/cli/config.go`
+- [X] T078 [P] [US6] Write CLI tests: persistence across fresh process (new cobra root), invalid TTL/URL rejected and unchanged, unknown model lists `default` in `internal/cli/config_test.go`
 
 ---
 
