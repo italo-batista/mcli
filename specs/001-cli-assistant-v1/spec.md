@@ -16,6 +16,27 @@ the target CLIs with short-lived cache and graceful degradation; a single `defau
 model with public cold-start knowledge plus local personalization; persistent configuration
 (`config get`/`config set`)."
 
+## Clarifications
+
+### Session 2026-12-16
+
+- Q: How does the user accept a suggestion inside the interactive session? → A: Inline ghost
+  text for the best candidate (→ or Tab accepts) plus a dropdown list navigated with Tab/↑/↓;
+  post-command suggestions are numbered and Alt+1..5 fills one in. Accepting only fills the input
+  line; Enter executes.
+- Q: What happens with plain shell commands or tools without an installed plugin? → A: Transparent
+  passthrough via the user's shell, without suggestions or learning; `cd`, `exit`, `clear`, and
+  `help` are session built-ins (`cd` changes the session's working directory).
+- Q: What is the fallback when `add plugin` runs offline or the target binary is missing? → A:
+  Offline install fails with an actionable message leaving state intact; a local package can be
+  installed with `add plugin --file <package> --sha256 <checksum>` after the same verification. If
+  the target binary is missing, the plugin installs with a warning and entity discovery stays
+  disabled until the binary appears on the PATH.
+- Q: How are interactive/long-running commands (`logs -f`, `exec -it`, `port-forward`) handled? →
+  A: The session suspends its editor and hands the full terminal to the child process; Ctrl-C and
+  other signals go to the child only; on exit the terminal is restored, the command is recorded
+  for learning like any other, and next-command suggestions are shown.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Set up the assistant for the tools I use (Priority: P1)
@@ -194,20 +215,24 @@ cache.ttl`, and verify `10s`.
 ### Edge Cases
 
 - The target binary (`docker`/`kubectl`) is not installed locally when its plugin is added or
-  used: plugin may still install, but the user is warned and entity discovery is disabled for it.
+  used: the plugin installs, the user is warned, and entity discovery stays disabled until the
+  binary is found on the PATH (re-checked at session start and before each discovery refresh).
 - Docker daemon stopped or Kubernetes cluster/context unreachable: suggestions fall back to the
   catalog and history; a non-blocking notice explains why entity names are missing.
 - Entity discovery is slower than the allowed timeout: the attempt is abandoned and stale cached
   values (if any) are used and marked as possibly outdated.
 - No internet during `init`/`add plugin`/`update plugins`: the operation fails with an actionable
-  message; already installed plugins and the session keep working fully offline.
+  message (mentioning `add plugin --file`); already installed plugins and the session keep working
+  fully offline.
 - Interrupted download or power loss during install/update: no half-installed plugin becomes
   active; the previous state remains.
 - Long-running or interactive target commands (`docker logs -f`, `docker exec -it`,
   `kubectl port-forward`): they receive full terminal control; Ctrl-C stops the target command, not
-  the session; the terminal is fully restored afterwards.
-- The user types a shell built-in or a command for a tool without an installed plugin (e.g. `ls`,
-  `cd`, `git status`) inside the session.
+  the session; the terminal is fully restored afterwards and suggestions are shown.
+- The user types a plain shell command or a command for a tool without an installed plugin (e.g.
+  `ls`, `git status`, pipes/redirections): it runs transparently through the user's shell, with no
+  suggestions and no learning.
+- Ctrl-C at an empty prompt clears the line and does not exit; Ctrl-D on an empty line exits.
 - Very large outputs (thousands of pods/containers): suggestions and completions remain responsive
   and are capped to a manageable number.
 - Two mcli sessions open simultaneously: local learning data is not corrupted.
@@ -233,6 +258,11 @@ cache.ttl`, and verify `10s`.
   activation, and MUST refuse activation on any mismatch.
 - **FR-005**: Plugin install, update, and removal MUST be atomic: on any failure the previous
   installed state remains intact and usable.
+- **FR-005a**: When the registry is unreachable, install/update MUST fail with an actionable message;
+  `add plugin --file <package> --sha256 <checksum>` MUST allow installing a local package after the
+  same checksum and compatibility verification.
+- **FR-005b**: When a plugin's target binary is not on the PATH, installation MUST succeed with a
+  warning and entity discovery for that plugin MUST stay disabled until the binary is found.
 - **FR-006**: Plugins MUST be declarative data (command catalog, entity discovery definitions,
   failure detection rules, prior knowledge); System MUST NOT execute code shipped inside a plugin.
 - **FR-007**: Entity discovery definitions MUST only invoke the plugin's own declared target tool;
@@ -250,14 +280,23 @@ cache.ttl`, and verify `10s`.
 - **FR-011**: After each executed command, System MUST display a short ranked list of suggested
   next commands (up to 5), filled with real entity names when available.
 - **FR-012**: While the user types, System MUST offer real-time completions for subcommands,
-  flags (with short descriptions), and entity names of active tools.
-- **FR-013**: System MUST NEVER execute a suggestion or completion without an explicit user action
-  to accept and run it.
-- **FR-014**: Interactive and long-running target commands MUST receive full terminal control, MUST
-  be interruptible without terminating the session, and the session MUST restore the terminal
-  state after they end.
-- **FR-015**: The session MUST provide a way to exit (e.g. `exit` command and end-of-input key) and
-  a built-in help listing session controls.
+  flags (with short descriptions), and entity names of active tools: the best candidate as inline
+  ghost text (accepted with → or Tab) and the full ranked list in a dropdown (opened/cycled with
+  Tab, navigated with ↑/↓, closed with Esc).
+- **FR-012a**: Post-command suggestions MUST be numbered; Alt+1..5 MUST fill the chosen suggestion
+  into the input line.
+- **FR-013**: Accepting a suggestion or completion MUST only fill the input line; System MUST NEVER
+  execute it until the user presses Enter on that line.
+- **FR-014**: Interactive and long-running target commands MUST receive full terminal control
+  (the session suspends its editor), signals such as Ctrl-C MUST be delivered only to the child
+  process, and the session MUST restore the terminal state after they end, then record the command
+  for learning and show next-command suggestions.
+- **FR-015**: The session MUST provide built-ins `exit` (also Ctrl-D on an empty line), `cd`
+  (changes the session working directory used by subsequent commands), `clear`, and `help`
+  (lists session controls and key bindings).
+- **FR-015a**: Commands whose first word is not an active plugin's tool MUST be executed
+  transparently through the user's shell, without suggestions and without being recorded for
+  learning.
 
 **Entity discovery**
 
@@ -365,11 +404,6 @@ cache.ttl`, and verify `10s`.
   its production pipeline is a development concern, not a runtime feature.
 - Default entity cache lifetime is a few seconds (e.g. 5 s) and discovery timeout is around 1–2 s;
   both are configurable.
-- Plain shell commands and commands of tools without an installed plugin are executed as typed
-  (transparent passthrough) without suggestions; this default is to be confirmed in
-  `/speckit-clarify`.
-- Suggestion acceptance UX (key bindings, list vs. inline hint) follows common terminal
-  conventions and will be detailed in `/speckit-clarify`.
 - Resource charts (future `MetricsProvider` usage) and multiple recommendation models are out of
   scope for v1 but the design must not preclude them.
 - Outside the interactive session, integration with the user's regular shell (e.g. zsh completion)

@@ -34,5 +34,4 @@
 - Command names (`init`, `add plugin`, `docker ps`, …) and Homebrew distribution are part of the
   user-facing product definition and constitution, not implementation choices.
 - UX details (suggestion acceptance keys, passthrough of non-plugin commands, offline fallback,
-  long-running commands) are recorded as assumptions and intentionally deferred to
-  `/speckit-clarify`.
+  long-running commands) were resolved in the Clarifications session of 2026-12-16.
